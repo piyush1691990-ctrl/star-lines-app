@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          birth_date: string | null
+          created_at: string
+          id: string
+          name: string | null
+          user_id: string
+          zodiac_sign: string | null
+        }
+        Insert: {
+          birth_date?: string | null
+          created_at?: string
+          id?: string
+          name?: string | null
+          user_id: string
+          zodiac_sign?: string | null
+        }
+        Update: {
+          birth_date?: string | null
+          created_at?: string
+          id?: string
+          name?: string | null
+          user_id?: string
+          zodiac_sign?: string | null
+        }
+        Relationships: []
+      }
+      readings: {
+        Row: {
+          head_line_text: string | null
+          heart_line_text: string | null
+          id: string
+          image_url: string
+          life_line_text: string | null
+          scanned_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          head_line_text?: string | null
+          heart_line_text?: string | null
+          id?: string
+          image_url: string
+          life_line_text?: string | null
+          scanned_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          head_line_text?: string | null
+          heart_line_text?: string | null
+          id?: string
+          image_url?: string
+          life_line_text?: string | null
+          scanned_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
