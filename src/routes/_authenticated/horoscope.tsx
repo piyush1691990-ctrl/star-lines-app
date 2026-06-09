@@ -34,11 +34,29 @@ function HoroscopePage() {
   const date = todayStr();
   const lang = i18n.language;
 
+  const cacheKey = zodiac ? `lumina:horo:${zodiac}:${date}:${lang}` : "";
+  const cached = (() => {
+    if (!cacheKey || typeof window === "undefined") return undefined;
+    try {
+      const raw = window.localStorage.getItem(cacheKey);
+      return raw ? JSON.parse(raw) : undefined;
+    } catch { return undefined; }
+  })();
+
   const horoQ = useQuery({
     queryKey: ["horoscope", zodiac, date, lang],
-    queryFn: () => fetchHoroscope({ data: { zodiac: zodiac!, date, language: languageName(lang) } }),
-    enabled: !!zodiac,
-    staleTime: 1000 * 60 * 60 * 6,
+    queryFn: async () => {
+      const r = await fetchHoroscope({ data: { zodiac: zodiac!, date, language: languageName(lang) } });
+      try { window.localStorage.setItem(cacheKey, JSON.stringify(r)); } catch { /* ignore */ }
+      return r;
+    },
+    enabled: !!zodiac && !cached,
+    initialData: cached,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
   });
 
   const dateLabel = formatDate(new Date(), lang, {
@@ -94,7 +112,7 @@ function HoroscopePage() {
           {t("horoscope.lucky_numbers")}
         </div>
         <div className="flex justify-around">
-          {(horoQ.data?.lucky_numbers ?? [0, 0, 0]).map((n, i) => (
+          {((horoQ.data?.lucky_numbers ?? [0, 0, 0]) as number[]).map((n: number, i: number) => (
             <div key={i} className="relative">
               <div className="absolute inset-0 rounded-full bg-[color:var(--gold)]/20 blur-xl" />
               <div className="relative size-16 rounded-full grid place-items-center font-display text-2xl gold-text border border-[color:var(--gold)]/40 bg-black/40">
