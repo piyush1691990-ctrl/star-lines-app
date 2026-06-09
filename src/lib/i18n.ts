@@ -19,7 +19,7 @@ export function languageName(code: string): string {
 
 const resources = {
   en: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", kundli: "Kundli", history: "History" },
+    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", kundli: "Kundli", history: "History", profile: "Profile" },
     kundli: {
       eyebrow: "Vedic Birth Chart",
       title: "Your Kundli",
