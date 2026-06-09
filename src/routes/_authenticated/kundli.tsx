@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
 import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
+import { AudioButton } from "@/components/AudioButton";
+import { ProPaywall } from "@/components/ProPaywall";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
