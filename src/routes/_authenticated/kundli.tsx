@@ -188,12 +188,87 @@ function KundliPage() {
         </Field>
 
         <Field icon={<Clock className="size-4" />} label={t("kundli.tob")}>
-          <input
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-            className="w-full bg-transparent text-base outline-none [color-scheme:dark]"
-          />
+          <div className="flex items-center gap-2">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={12}
+              value={hour}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, "").slice(0, 2);
+                setHour(v);
+                const hNum = parseInt(v, 10);
+                const mNum = parseInt(minute, 10);
+                if (v && minute && hNum >= 1 && hNum <= 12 && mNum >= 0 && mNum <= 59) {
+                  setTime(`${String(hNum).padStart(2, "0")}:${String(mNum).padStart(2, "0")} ${ampm}`);
+                } else {
+                  setTime("");
+                }
+              }}
+              placeholder="HH"
+              className="w-14 bg-transparent text-base text-center outline-none placeholder:text-muted-foreground/40"
+            />
+            <span className="text-muted-foreground/60">:</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={59}
+              value={minute}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, "").slice(0, 2);
+                setMinute(v);
+                const hNum = parseInt(hour, 10);
+                const mNum = parseInt(v, 10);
+                if (hour && v && hNum >= 1 && hNum <= 12 && mNum >= 0 && mNum <= 59) {
+                  setTime(`${String(hNum).padStart(2, "0")}:${String(mNum).padStart(2, "0")} ${ampm}`);
+                } else {
+                  setTime("");
+                }
+              }}
+              placeholder="MM"
+              className="w-14 bg-transparent text-base text-center outline-none placeholder:text-muted-foreground/40"
+            />
+            <div className="flex gap-1 ml-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setAmpm("AM");
+                  const hNum = parseInt(hour, 10);
+                  const mNum = parseInt(minute, 10);
+                  if (hour && minute && hNum >= 1 && hNum <= 12 && mNum >= 0 && mNum <= 59) {
+                    setTime(`${String(hNum).padStart(2, "0")}:${String(mNum).padStart(2, "0")} AM`);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors ${
+                  ampm === "AM"
+                    ? "bg-[color:var(--gold)] text-black"
+                    : "bg-black/40 text-muted-foreground border border-white/10"
+                }`}
+              >
+                AM
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAmpm("PM");
+                  const hNum = parseInt(hour, 10);
+                  const mNum = parseInt(minute, 10);
+                  if (hour && minute && hNum >= 1 && hNum <= 12 && mNum >= 0 && mNum <= 59) {
+                    setTime(`${String(hNum).padStart(2, "0")}:${String(mNum).padStart(2, "0")} PM`);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors ${
+                  ampm === "PM"
+                    ? "bg-[color:var(--gold)] text-black"
+                    : "bg-black/40 text-muted-foreground border border-white/10"
+                }`}
+              >
+                PM
+              </button>
+            </div>
+          </div>
         </Field>
 
         <Field icon={<MapPin className="size-4" />} label={t("kundli.pob")}>
