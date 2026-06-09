@@ -946,33 +946,3 @@ function CompatRing({ percent }: { percent: number }) {
   );
 }
 
-function LockedCard({ label, body }: { label: string; body: string }) {
-  const { t } = useTranslation();
-  const [showPaywall, setShowPaywall] = useState(false);
-  return (
-    <>
-      <div className="relative glass rounded-2xl p-5 overflow-hidden">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-2 text-[color:var(--gold)]">
-            <Lock className="size-4" />
-            <span className="text-[10px] uppercase tracking-[0.25em]">{label}</span>
-          </div>
-          <AudioButton text={body} locked onLockedClick={() => setShowPaywall(true)} />
-        </div>
-        <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
-          {body}
-        </p>
-        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
-          <button
-            type="button"
-            onClick={() => setShowPaywall(true)}
-            className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
-          >
-            <Lock className="size-3" /> {t("match.unlock_pro")}
-          </button>
-        </div>
-      </div>
-      <ProPaywall open={showPaywall} onClose={() => setShowPaywall(false)} />
-    </>
-  );
-}
