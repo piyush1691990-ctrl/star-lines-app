@@ -148,6 +148,8 @@ function KundliPage() {
           />
         </section>
 
+        <DoshaCard seed={`${name}|${date}|${time}|${place}`} dob={date} />
+
         <DashaTimeline seed={`${name}|${date}|${time}|${place}`} />
       </Shell>
     );
