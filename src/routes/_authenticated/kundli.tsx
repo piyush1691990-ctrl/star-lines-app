@@ -1,48 +1,114 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useState, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
-import { languageName } from "@/lib/i18n";
-import { generateKundli, type Placement } from "@/lib/kundli.functions";
 import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
 });
 
-// Short codes used inside the diamond chart
+// ---------- Types & constants (client-side mock) ----------
+
+const PLANETS = [
+  "Lagna", "Sun", "Moon", "Mars", "Mercury",
+  "Jupiter", "Venus", "Saturn", "Rahu", "Ketu",
+] as const;
+
+const RASHIS = [
+  "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+  "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+] as const;
+
+type Planet = (typeof PLANETS)[number];
+type Rashi = (typeof RASHIS)[number];
+
+type Placement = {
+  planet: Planet;
+  rashi: Rashi;
+  house: number;
+  degree: number;
+};
+
+type KundliResult = {
+  placements: Placement[];
+  reading: { lagna_life_path: string; moon_mind: string; karmic_influences: string };
+};
+
+// Deterministic mock placements from birth details.
+function mockPlacements(seed: string): Placement[] {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const rand = () => {
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    return ((h >>> 0) % 100000) / 100000;
+  };
+
+  const lagnaIdx = Math.floor(rand() * 12);
+  const placements: Placement[] = [];
+
+  PLANETS.forEach((planet, i) => {
+    const houseOffset = i === 0 ? 0 : Math.floor(rand() * 12);
+    const rashiIdx = (lagnaIdx + houseOffset) % 12;
+    placements.push({
+      planet,
+      rashi: RASHIS[rashiIdx],
+      house: (houseOffset % 12) + 1,
+      degree: Math.round(rand() * 2999) / 100,
+    });
+  });
+
+  const rahu = placements.find((p) => p.planet === "Rahu")!;
+  const ketu = placements.find((p) => p.planet === "Ketu")!;
+  const rahuRashiIdx = RASHIS.indexOf(rahu.rashi);
+  ketu.rashi = RASHIS[(rahuRashiIdx + 6) % 12];
+  ketu.house = ((rahu.house - 1 + 6) % 12) + 1;
+
+  return placements;
+}
+
 const PLANET_CODE: Record<string, string> = {
   Lagna: "As", Sun: "Su", Moon: "Mo", Mars: "Ma", Mercury: "Me",
   Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke",
 };
 
 function KundliPage() {
-  const { t, i18n } = useTranslation();
-  const fetchKundli = useServerFn(generateKundli);
+  const { t } = useTranslation();
 
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [place, setPlace] = useState("");
-
-  const mutation = useMutation({
-    mutationFn: (vars: { name: string; date: string; time: string; place: string }) =>
-      fetchKundli({ data: { ...vars, language: languageName(i18n.language) } }),
-  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState<KundliResult | null>(null);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!name || !date || !time || !place) return;
-    mutation.mutate({ name, date, time, place });
+    if (!name || !date || !time || !place || isLoading) return;
+    setIsLoading(true);
+    setResult(null);
+    const seed = `${name}|${date}|${time}|${place}`;
+    window.setTimeout(() => {
+      setResult({
+        placements: mockPlacements(seed),
+        reading: {
+          lagna_life_path: t("kundli.mock_lagna"),
+          moon_mind: t("kundli.mock_moon"),
+          karmic_influences: t("kundli.mock_karma"),
+        },
+      });
+      setIsLoading(false);
+    }, 2000);
   }
 
-  if (mutation.data) {
+  if (result) {
     return (
       <Shell>
         <button
-          onClick={() => mutation.reset()}
+          onClick={() => setResult(null)}
           className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-[color:var(--gold)] transition-colors"
         >
           <ArrowLeft className="size-3" /> {t("kundli.back")}
@@ -58,23 +124,23 @@ function KundliPage() {
           </p>
         </header>
 
-        <KundliChart placements={mutation.data.placements} />
+        <KundliChart placements={result.placements} />
 
         <section className="mt-6 space-y-4">
           <ReadingCard
             icon={<Compass className="size-4" />}
             label={t("kundli.card_lagna")}
-            body={mutation.data.reading.lagna_life_path}
+            body={result.reading.lagna_life_path}
           />
           <ReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
-            body={mutation.data.reading.moon_mind}
+            body={result.reading.moon_mind}
           />
           <ReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
-            body={mutation.data.reading.karmic_influences}
+            body={result.reading.karmic_influences}
           />
         </section>
       </Shell>
@@ -136,18 +202,14 @@ function KundliPage() {
           />
         </Field>
 
-        {mutation.isError && (
-          <p className="text-xs text-destructive break-words">{t("kundli.error")}</p>
-        )}
-
         <button
           type="submit"
-          disabled={mutation.isPending || !name || !date || !time || !place}
+          disabled={isLoading || !name || !date || !time || !place}
           className="animate-pulse-gold btn-gold rounded-full w-full py-4 text-base disabled:opacity-50 disabled:animate-none flex items-center justify-center gap-2"
         >
           <Sparkles className="size-5 shrink-0" />
           <span className="break-words">
-            {mutation.isPending ? t("kundli.generating") : t("kundli.generate")}
+            {isLoading ? t("kundli.generating") : t("kundli.generate")}
           </span>
         </button>
       </form>
@@ -186,22 +248,11 @@ function ReadingCard({
   );
 }
 
-/**
- * North-Indian diamond-style D1 chart.
- * Houses fixed in layout; planets are placed into their house cells.
- *
- * Layout (12 houses around an inner diamond):
- *   Houses 1 (top center), 2 (top-left), 3 (left-upper), 4 (left center),
- *   5 (left-lower), 6 (bottom-left), 7 (bottom center), 8 (bottom-right),
- *   9 (right-lower), 10 (right center), 11 (right-upper), 12 (top-right).
- */
 function KundliChart({ placements }: { placements: Placement[] }) {
   const byHouse: Record<number, Placement[]> = {};
   for (let i = 1; i <= 12; i++) byHouse[i] = [];
   placements.forEach((p) => byHouse[p.house].push(p));
 
-  // Each cell: { house, x%, y%, anchor }
-  // Positions are tuned for a 300×300 chart.
   const cells: { house: number; x: number; y: number }[] = [
     { house: 1,  x: 50, y: 25 },
     { house: 2,  x: 25, y: 12 },
@@ -227,20 +278,16 @@ function KundliChart({ placements }: { placements: Placement[] }) {
               <stop offset="100%" stopColor="oklch(0.72 0.13 80)" stopOpacity="0.7" />
             </linearGradient>
           </defs>
-          {/* outer square */}
           <rect x="6" y="6" width="288" height="288" fill="none"
             stroke="url(#goldStroke)" strokeWidth="1.2" />
-          {/* both diagonals */}
           <line x1="6" y1="6" x2="294" y2="294" stroke="url(#goldStroke)" strokeWidth="1" />
           <line x1="294" y1="6" x2="6" y2="294" stroke="url(#goldStroke)" strokeWidth="1" />
-          {/* inner diamond connecting midpoints */}
           <polygon
             points="150,6 294,150 150,294 6,150"
             fill="none" stroke="url(#goldStroke)" strokeWidth="1.2"
           />
         </svg>
 
-        {/* House numbers + planets */}
         {cells.map(({ house, x, y }) => {
           const items = byHouse[house];
           return (
@@ -268,7 +315,6 @@ function KundliChart({ placements }: { placements: Placement[] }) {
         })}
       </div>
 
-      {/* Legend */}
       <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5">
         {placements.map((p) => (
           <div key={p.planet} className="flex items-center justify-between text-[11px]">
