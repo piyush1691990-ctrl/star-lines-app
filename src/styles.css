@@ -163,3 +163,46 @@ html, body { background: var(--background); }
 
 @keyframes float-soft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .animate-float { animation: float-soft 4s ease-in-out infinite; }
+
+/* Native app feel: disable web behaviours */
+@layer base {
+  html, body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea, select, [contenteditable="true"] {
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+
+  img, svg, video, canvas {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* Global scrollbar suppression for all scrollable containers */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Momentum scrolling for any overflow container */
+[class*="overflow-"] {
+  -webkit-overflow-scrolling: touch;
+}
