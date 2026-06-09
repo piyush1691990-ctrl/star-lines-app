@@ -249,6 +249,7 @@ const resources = {
       continue_google: "Google के साथ जारी रखें",
       check_inbox: "स्वागत है। पुष्टि के लिए अपना इनबॉक्स देखें।" },
     language: { label: "भाषा" },
+    audio: { pro_title: "प्रीमियम AI ऑडियो अनलॉक करें", pro_body: "हमारी प्रीमियम AI आवाज़ द्वारा उन्नत रीडिंग, अनुकूलता अंतर्दृष्टि और वर्ष-दर-वर्ष मार्गदर्शन सुनें।", pro_cta: "Pro में अपग्रेड करें", pro_cancel: "शायद बाद में" },
   }},
   bn: { translation: {
     nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস", profile: "প্রোফাইল" },
@@ -297,6 +298,7 @@ const resources = {
       continue_google: "Google দিয়ে চালিয়ে যান",
       check_inbox: "স্বাগতম। নিশ্চিত করতে আপনার ইনবক্স দেখুন।" },
     language: { label: "ভাষা" },
+    audio: { pro_title: "প্রিমিয়াম AI অডিও আনলক করুন", pro_body: "আমাদের প্রিমিয়াম AI ভয়েস দ্বারা উন্নত রিডিং, সামঞ্জস্য অন্তর্দৃষ্টি এবং বছর-দর-বছর নির্দেশনা শুনুন।", pro_cta: "Pro তে আপগ্রেড করুন", pro_cancel: "হয়তো পরে" },
   }},
   es: { translation: {
     nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial", profile: "Perfil" },
@@ -345,6 +347,7 @@ const resources = {
       continue_google: "Continuar con Google",
       check_inbox: "Bienvenido. Revisa tu correo para confirmar." },
     language: { label: "Idioma" },
+    audio: { pro_title: "Desbloquear audio premium con IA", pro_body: "Escucha lecturas avanzadas, compatibilidad y orientación año a año narrada por nuestra voz premium de IA.", pro_cta: "Actualizar a Pro", pro_cancel: "Quizás luego" },
   }},
   fr: { translation: {
     nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique", profile: "Profil" },
@@ -393,6 +396,7 @@ const resources = {
       continue_google: "Continuer avec Google",
       check_inbox: "Bienvenue. Consultez votre boîte mail pour confirmer." },
     language: { label: "Langue" },
+    audio: { pro_title: "Débloquer l'audio IA Premium", pro_body: "Écoutez des lectures avancées, des insights de compatibilité et des conseils année par année narrés par notre voix IA premium.", pro_cta: "Passer à Pro", pro_cancel: "Peut-être plus tard" },
   }},
   de: { translation: {
     nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf", profile: "Profil" },
@@ -441,6 +445,7 @@ const resources = {
       continue_google: "Mit Google fortfahren",
       check_inbox: "Willkommen. Bitte E-Mail zur Bestätigung prüfen." },
     language: { label: "Sprache" },
+    audio: { pro_title: "Premium-KI-Audio freischalten", pro_body: "Hören Sie sich von unserer Premium-KI-Stimme erzählte erweiterte Lesungen, Kompatibilitätseinblicke und Jahres-Jahres-Leitfäden an.", pro_cta: "Auf Pro upgraden", pro_cancel: "Vielleicht später" },
   }},
 };
 
