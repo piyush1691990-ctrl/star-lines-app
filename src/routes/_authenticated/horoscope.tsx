@@ -7,6 +7,7 @@ import { getDailyHoroscope } from "@/lib/horoscope.functions";
 import { ZODIAC_GLYPH, type ZodiacSign } from "@/lib/zodiac";
 import { Shell } from "@/components/Shell";
 import { languageName } from "@/lib/i18n";
+import { formatDate } from "@/lib/utils";
 import { useEffect } from "react";
 import { ScanLine, Sparkles } from "lucide-react";
 
