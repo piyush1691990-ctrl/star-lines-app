@@ -96,7 +96,7 @@ const resources = {
     language: { label: "Language" },
   }},
   hi: { translation: {
-    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", history: "इतिहास" },
+    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", kundli: "कुंडली", history: "इतिहास" },
     brand: "लुमिना",
     common: { try_again: "पुनः प्रयास करें", or: "या", begin: "शुरू करें", scan_now: "अभी स्कैन करें",
       back_home: "मुखपृष्ठ पर लौटें", error_title: "एक ब्रह्मांडीय व्यवधान",
