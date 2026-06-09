@@ -43,6 +43,7 @@ export type Database = {
       }
       readings: {
         Row: {
+          hand: string | null
           head_line_text: string | null
           heart_line_text: string | null
           id: string
@@ -53,6 +54,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          hand?: string | null
           head_line_text?: string | null
           heart_line_text?: string | null
           id?: string
@@ -63,6 +65,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          hand?: string | null
           head_line_text?: string | null
           heart_line_text?: string | null
           id?: string
