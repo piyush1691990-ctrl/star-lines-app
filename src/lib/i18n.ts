@@ -346,7 +346,7 @@ const resources = {
       continue_google: "Continuar con Google",
       check_inbox: "Bienvenido. Revisa tu correo para confirmar." },
     language: { label: "Idioma" },
-    audio: { pro_title: "Desbloquear audio premium con IA", pro_body: "Escucha lecturas avanzadas, compatibilidad y orientación año a año narrada por nuestra voz premium de IA.", pro_cta: "Actualizar a Pro", pro_cancel: "Quizás luego" },
+    
   }},
   fr: { translation: {
     nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique", profile: "Profil" },
