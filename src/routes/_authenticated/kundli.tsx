@@ -140,13 +140,13 @@ function KundliPage() {
             body={result.reading.lagna_life_path}
             audioText={result.reading.lagna_life_path}
           />
-          <ReadingCard
+          <LockedReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
             body={result.reading.moon_mind}
             audioText={result.reading.moon_mind}
           />
-          <ReadingCard
+          <LockedReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
             body={result.reading.karmic_influences}
