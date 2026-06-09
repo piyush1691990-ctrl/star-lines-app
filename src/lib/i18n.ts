@@ -202,7 +202,7 @@ const resources = {
     language: { label: "Language" },
   }},
   hi: { translation: {
-    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", kundli: "कुंडली", history: "इतिहास" },
+    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", kundli: "कुंडली", history: "इतिहास", profile: "प्रोफ़ाइल" },
     brand: "लुमिना",
     common: { try_again: "पुनः प्रयास करें", or: "या", begin: "शुरू करें", scan_now: "अभी स्कैन करें",
       back_home: "मुखपृष्ठ पर लौटें", error_title: "एक ब्रह्मांडीय व्यवधान",
@@ -250,7 +250,7 @@ const resources = {
     language: { label: "भाषा" },
   }},
   bn: { translation: {
-    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস" },
+    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস", profile: "প্রোফাইল" },
     brand: "লুমিনা",
     common: { try_again: "আবার চেষ্টা করুন", or: "অথবা", begin: "শুরু করুন", scan_now: "এখনই স্ক্যান করুন",
       back_home: "মূল পাতায়", error_title: "একটি মহাজাগতিক ব্যাঘাত",
@@ -298,7 +298,7 @@ const resources = {
     language: { label: "ভাষা" },
   }},
   es: { translation: {
-    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial" },
+    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial", profile: "Perfil" },
     brand: "Lumina",
     common: { try_again: "Intentar de nuevo", or: "O", begin: "Comenzar", scan_now: "Escanear ahora",
       back_home: "Volver al inicio", error_title: "Una perturbación cósmica",
@@ -346,7 +346,7 @@ const resources = {
     language: { label: "Idioma" },
   }},
   fr: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique" },
+    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique", profile: "Profil" },
     brand: "Lumina",
     common: { try_again: "Réessayer", or: "OU", begin: "Commencer", scan_now: "Scanner maintenant",
       back_home: "Retour à l'accueil", error_title: "Une perturbation cosmique",
@@ -394,7 +394,7 @@ const resources = {
     language: { label: "Langue" },
   }},
   de: { translation: {
-    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf" },
+    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf", profile: "Profil" },
     brand: "Lumina",
     common: { try_again: "Erneut versuchen", or: "ODER", begin: "Beginnen", scan_now: "Jetzt scannen",
       back_home: "Zur Startseite", error_title: "Eine kosmische Störung",
