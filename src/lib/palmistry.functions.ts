@@ -121,7 +121,7 @@ export const getReading = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: row, error } = await context.supabase
       .from("readings")
-      .select("id, image_url, heart_line_text, head_line_text, life_line_text, status, scanned_at")
+      .select("id, image_url, heart_line_text, head_line_text, life_line_text, status, scanned_at, hand")
       .eq("id", data.id)
       .single();
     if (error || !row) throw new Error("Reading not found.");
