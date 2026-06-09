@@ -240,7 +240,7 @@ const resources = {
     language: { label: "Idioma" },
   }},
   fr: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", history: "Historique" },
+    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique" },
     brand: "Lumina",
     common: { try_again: "Réessayer", or: "OU", begin: "Commencer", scan_now: "Scanner maintenant",
       back_home: "Retour à l'accueil", error_title: "Une perturbation cosmique",
