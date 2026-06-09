@@ -106,40 +106,27 @@ function ResultsPage() {
   );
 }
 
-function LockedPalmCard() {
+function FateLineCard() {
   const { t } = useTranslation();
-  const [showPaywall, setShowPaywall] = useState(false);
-  const lockedText = "Your Fate Line reveals the deeper arc of your career, major life transitions, and the turning points written into your palm. Unlock the full reading to discover the years when destiny accelerates and the doors that await your knock.";
+  const text = "Your Fate Line reveals the deeper arc of your career, major life transitions, and the turning points written into your palm. The years when destiny accelerates and the doors that await your knock are already visible in the lines of your hand.";
 
   return (
-    <>
-      <div className="relative glass rounded-2xl p-5 overflow-hidden">
-        <div className="flex items-center justify-between gap-3 mb-2">
-          <div className="flex items-center gap-3">
-            <div className="size-9 rounded-full grid place-items-center border border-[color:var(--gold)]/40 bg-black/40 shrink-0">
-              <Sparkles className="size-4 text-[color:var(--gold)]" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="font-display text-lg leading-tight break-words">Fate Line</h2>
-              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1 break-words">Career & Destiny</p>
-            </div>
+    <article className="glass rounded-2xl p-5">
+      <div className="flex items-center justify-between gap-3 mb-2">
+        <div className="flex items-center gap-3">
+          <div className="size-9 rounded-full grid place-items-center border border-[color:var(--gold)]/40 bg-black/40 shrink-0">
+            <Flame className="size-4 text-[color:var(--gold)]" />
           </div>
-          <AudioButton text={lockedText} locked onLockedClick={() => setShowPaywall(true)} />
+          <div className="min-w-0">
+            <h2 className="font-display text-lg leading-tight break-words">Fate Line</h2>
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1 break-words">Career & Destiny</p>
+          </div>
         </div>
-        <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
-          {lockedText}
-        </p>
-        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
-          <button
-            type="button"
-            onClick={() => setShowPaywall(true)}
-            className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
-          >
-            <Lock className="size-3" /> {t("match.unlock_pro")}
-          </button>
-        </div>
+        <AudioButton text={text} />
       </div>
-      <ProPaywall open={showPaywall} onClose={() => setShowPaywall(false)} />
-    </>
+      <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+        {text}
+      </p>
+    </article>
   );
 }
