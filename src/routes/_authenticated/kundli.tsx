@@ -157,7 +157,7 @@ function KundliPage() {
 
   return (
     <Shell>
-      <header className="pt-6 pb-6">
+      <header className="pt-6 pb-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           {t("kundli.eyebrow")}
         </p>
@@ -169,7 +169,36 @@ function KundliPage() {
         </p>
       </header>
 
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-full glass mb-5">
+        <button
+          type="button"
+          onClick={() => setTab("chart")}
+          className={`py-2 rounded-full text-[11px] uppercase tracking-[0.2em] transition-colors ${
+            tab === "chart"
+              ? "bg-[color:var(--gold)] text-black font-semibold"
+              : "text-muted-foreground"
+          }`}
+        >
+          {t("kundli.tab_chart")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("matching")}
+          className={`py-2 rounded-full text-[11px] uppercase tracking-[0.2em] transition-colors ${
+            tab === "matching"
+              ? "bg-[color:var(--gold)] text-black font-semibold"
+              : "text-muted-foreground"
+          }`}
+        >
+          {t("kundli.tab_matching")}
+        </button>
+      </div>
+
+      {tab === "matching" ? (
+        <MatchingPanel />
+      ) : (
       <form onSubmit={onSubmit} className="glass rounded-2xl p-5 space-y-4">
+
         <Field icon={<Sparkles className="size-4" />} label={t("kundli.name")}>
           <input
             type="text"
