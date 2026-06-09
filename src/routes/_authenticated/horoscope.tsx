@@ -10,6 +10,7 @@ import { languageName } from "@/lib/i18n";
 import { formatDate } from "@/lib/utils";
 import { useEffect } from "react";
 import { ScanLine, Sparkles } from "lucide-react";
+import { AudioButton } from "@/components/AudioButton";
 
 export const Route = createFileRoute("/_authenticated/horoscope")({
   component: HoroscopePage,
