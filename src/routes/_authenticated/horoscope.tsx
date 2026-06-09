@@ -84,9 +84,14 @@ function HoroscopePage() {
       </header>
 
       <section className="glass rounded-2xl p-6 relative overflow-hidden">
-        <div className="flex items-center gap-2 text-[color:var(--gold)] mb-3">
-          <Sparkles className="size-4 shrink-0" />
-          <span className="text-[10px] uppercase tracking-[0.25em] break-words">{t("horoscope.insight_label")}</span>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 text-[color:var(--gold)]">
+            <Sparkles className="size-4 shrink-0" />
+            <span className="text-[10px] uppercase tracking-[0.25em] break-words">{t("horoscope.insight_label")}</span>
+          </div>
+          {horoQ.data?.insight && (
+            <AudioButton text={horoQ.data.insight} />
+          )}
         </div>
         {horoQ.isLoading || !zodiac ? (
           <div className="space-y-2 animate-pulse">
