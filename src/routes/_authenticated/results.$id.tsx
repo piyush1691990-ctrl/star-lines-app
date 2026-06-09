@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Heart, Brain, Flame, Lock, Sparkles } from "lucide-react";
 import { AudioButton } from "@/components/AudioButton";
 import { ProPaywall } from "@/components/ProPaywall";
+import { LockedReadingCard } from "@/components/LockedReadingCard";
 
 export const Route = createFileRoute("/_authenticated/results/$id")({
   component: ResultsPage,
