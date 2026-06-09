@@ -5,8 +5,10 @@ import { useTranslation } from "react-i18next";
 import { getReading, analyzePalm } from "@/lib/palmistry.functions";
 import { languageName } from "@/lib/i18n";
 import { Shell } from "@/components/Shell";
-import { useEffect, useRef } from "react";
-import { Heart, Brain, Flame } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Heart, Brain, Flame, Lock, Sparkles } from "lucide-react";
+import { AudioButton } from "@/components/AudioButton";
+import { ProPaywall } from "@/components/ProPaywall";
 
 export const Route = createFileRoute("/_authenticated/results/$id")({
   component: ResultsPage,
