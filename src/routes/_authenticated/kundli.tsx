@@ -962,11 +962,3 @@ function LockedCard({ label, body }: { label: string; body: string }) {
     </>
   );
 }
-
-function toastUpgrade() {
-  import("sonner").then(({ toast }) => {
-    toast("Lumina Pro · Coming soon", {
-      description: "Unlock all premium readings for ₹99 / month.",
-    });
-  });
-}
