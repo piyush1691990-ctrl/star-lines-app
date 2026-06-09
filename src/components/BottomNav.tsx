@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Sparkles, ScanLine, History } from "lucide-react";
+import { Sparkles, ScanLine, History, Compass } from "lucide-react";
 
 export function BottomNav() {
   const { t } = useTranslation();
   const items = [
     { to: "/horoscope", label: t("nav.horoscope"), icon: Sparkles },
     { to: "/scanner", label: t("nav.scanner"), icon: ScanLine },
+    { to: "/kundli", label: t("nav.kundli"), icon: Compass },
     { to: "/history", label: t("nav.history"), icon: History },
   ] as const;
 
