@@ -112,7 +112,7 @@ function HoroscopePage() {
           {t("horoscope.lucky_numbers")}
         </div>
         <div className="flex justify-around">
-          {(horoQ.data?.lucky_numbers ?? [0, 0, 0]).map((n, i) => (
+          {((horoQ.data?.lucky_numbers ?? [0, 0, 0]) as number[]).map((n: number, i: number) => (
             <div key={i} className="relative">
               <div className="absolute inset-0 rounded-full bg-[color:var(--gold)]/20 blur-xl" />
               <div className="relative size-16 rounded-full grid place-items-center font-display text-2xl gold-text border border-[color:var(--gold)]/40 bg-black/40">
