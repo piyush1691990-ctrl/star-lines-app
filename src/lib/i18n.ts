@@ -288,7 +288,7 @@ const resources = {
     language: { label: "Langue" },
   }},
   de: { translation: {
-    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", history: "Verlauf" },
+    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf" },
     brand: "Lumina",
     common: { try_again: "Erneut versuchen", or: "ODER", begin: "Beginnen", scan_now: "Jetzt scannen",
       back_home: "Zur Startseite", error_title: "Eine kosmische Störung",
