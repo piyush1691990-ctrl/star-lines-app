@@ -19,7 +19,26 @@ export function languageName(code: string): string {
 
 const resources = {
   en: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", history: "History" },
+    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", kundli: "Kundli", history: "History" },
+    kundli: {
+      eyebrow: "Vedic Birth Chart",
+      title: "Your Kundli",
+      subtitle: "Precise birth details unlock your Janma Kundli — the cosmic map of your soul.",
+      name: "Full Name",
+      name_ph: "Your full name",
+      dob: "Date of Birth",
+      tob: "Exact Time of Birth",
+      pob: "Place of Birth",
+      pob_ph: "City, Country",
+      generate: "Generate My Kundli",
+      generating: "Charting the heavens…",
+      error: "The cosmos is veiled. Please try again.",
+      results_eyebrow: "Your Janma Kundli",
+      back: "New chart",
+      card_lagna: "Lagna & Life Path",
+      card_moon: "Moon Sign & Mind",
+      card_karma: "Karmic Influences",
+    },
     brand: "Lumina",
     common: {
       try_again: "Try again", or: "OR", begin: "Begin", scan_now: "Scan now",
