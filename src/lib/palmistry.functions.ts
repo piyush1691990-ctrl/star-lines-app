@@ -18,6 +18,7 @@ export const createReading = createServerFn({ method: "POST" })
       .insert({
         user_id: context.userId,
         image_url: data.storage_path,
+        hand: data.hand,
         status: "pending",
       })
       .select("id")
