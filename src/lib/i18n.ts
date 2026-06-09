@@ -444,7 +444,7 @@ const resources = {
       continue_google: "Mit Google fortfahren",
       check_inbox: "Willkommen. Bitte E-Mail zur Bestätigung prüfen." },
     language: { label: "Sprache" },
-    audio: { pro_title: "Premium-KI-Audio freischalten", pro_body: "Hören Sie sich von unserer Premium-KI-Stimme erzählte erweiterte Lesungen, Kompatibilitätseinblicke und Jahres-Jahres-Leitfäden an.", pro_cta: "Auf Pro upgraden", pro_cancel: "Vielleicht später" },
+    
   }},
 };
 
