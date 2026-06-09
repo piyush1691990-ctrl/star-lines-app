@@ -1,1 +1,31 @@
+name: Build Android App
+on: [push, workflow_dispatch]
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+      - run: npm install @capacitor/core @capacitor/cli @capacitor/android
+      - run: npx cap init Lumina com.pixeladdastudio.lumina --web-dir=dist
+      - run: npx cap add android
+      - run: npx cap sync
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+      - name: Build App Bundle (AAB)
+        run: |
+          cd android
+          ./gradlew bundleRelease
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumina-app-bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
