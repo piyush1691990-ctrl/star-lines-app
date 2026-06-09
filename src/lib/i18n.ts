@@ -297,7 +297,7 @@ const resources = {
       continue_google: "Google দিয়ে চালিয়ে যান",
       check_inbox: "স্বাগতম। নিশ্চিত করতে আপনার ইনবক্স দেখুন।" },
     language: { label: "ভাষা" },
-    audio: { pro_title: "প্রিমিয়াম AI অডিও আনলক করুন", pro_body: "আমাদের প্রিমিয়াম AI ভয়েস দ্বারা উন্নত রিডিং, সামঞ্জস্য অন্তর্দৃষ্টি এবং বছর-দর-বছর নির্দেশনা শুনুন।", pro_cta: "Pro তে আপগ্রেড করুন", pro_cancel: "হয়তো পরে" },
+    
   }},
   es: { translation: {
     nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial", profile: "Perfil" },
