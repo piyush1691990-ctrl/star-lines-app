@@ -5,26 +5,46 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android
-      - run: npx cap init Lumina com.pixeladdastudio.lumina --web-dir=dist
-      - run: npx cap add android
-      - run: npx cap sync
-      - name: Setup Java
+
+      - name: Install Project Dependencies
+        run: |
+          npm install --legacy-peer-deps || npm install
+
+      - name: Compile Production Build
+        run: npm run build
+
+      - name: Add Capacitor Core Framework
+        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Initialize App Framework Configuration
+        run: npx cap init Lumina com.pixeladdastudio.lumina --web-dir=dist
+
+      - name: Construct Native Android Layer
+        run: npx cap add android
+
+      - name: Sync Frontend Code Assets
+        run: npx cap sync
+
+      - name: Setup Java Environment
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
-      - name: Build App Bundle (AAB)
+
+      - name: Compile Google Play App Bundle (AAB)
         run: |
           cd android
+          chmod +x gradlew
           ./gradlew bundleRelease
-      - name: Upload AAB Artifact
+
+      - name: Save and Export Production AAB File
         uses: actions/upload-artifact@v4
         with:
           name: lumina-app-bundle
