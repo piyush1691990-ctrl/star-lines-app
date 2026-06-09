@@ -1,10 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { getMyProfile } from "@/lib/profile.functions";
 import { getDailyHoroscope } from "@/lib/horoscope.functions";
 import { ZODIAC_GLYPH, type ZodiacSign } from "@/lib/zodiac";
 import { Shell } from "@/components/Shell";
+import { languageName } from "@/lib/i18n";
 import { useEffect } from "react";
 import { ScanLine, Sparkles } from "lucide-react";
 
@@ -16,6 +18,7 @@ function todayStr() { return new Date().toISOString().slice(0, 10); }
 
 function HoroscopePage() {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const fetchProfile = useServerFn(getMyProfile);
   const fetchHoroscope = useServerFn(getDailyHoroscope);
 
@@ -28,35 +31,42 @@ function HoroscopePage() {
 
   const zodiac = profileQ.data?.zodiac_sign as ZodiacSign | undefined;
   const date = todayStr();
+  const lang = i18n.language;
 
   const horoQ = useQuery({
-    queryKey: ["horoscope", zodiac, date],
-    queryFn: () => fetchHoroscope({ data: { zodiac: zodiac!, date } }),
+    queryKey: ["horoscope", zodiac, date, lang],
+    queryFn: () => fetchHoroscope({ data: { zodiac: zodiac!, date, language: languageName(lang) } }),
     enabled: !!zodiac,
     staleTime: 1000 * 60 * 60 * 6,
   });
 
-  const dateLabel = new Date().toLocaleDateString(undefined, {
+  const dateLabel = new Date().toLocaleDateString(lang, {
     weekday: "long", month: "long", day: "numeric",
   });
 
   return (
     <Shell>
-      <header className="pt-10 pb-6">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{dateLabel}</p>
-        <div className="flex items-baseline gap-3 mt-1">
-          <h1 className="font-display text-3xl gold-text">
-            {profileQ.data?.name ? `Hello, ${profileQ.data.name.split(" ")[0]}` : "Today"}
+      <header className="pt-6 pb-6">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground break-words">{dateLabel}</p>
+        <div className="flex items-baseline gap-3 mt-1 flex-wrap">
+          <h1 className="font-display text-3xl gold-text break-words">
+            {profileQ.data?.name
+              ? t("horoscope.hello", { name: profileQ.data.name.split(" ")[0] })
+              : t("horoscope.today")}
           </h1>
           {zodiac && <span className="text-2xl text-[color:var(--gold)]">{ZODIAC_GLYPH[zodiac]}</span>}
         </div>
-        {zodiac && <p className="text-xs text-muted-foreground mt-1">{zodiac} — daily reading</p>}
+        {zodiac && (
+          <p className="text-xs text-muted-foreground mt-1">
+            {t("horoscope.daily_reading", { zodiac })}
+          </p>
+        )}
       </header>
 
       <section className="glass rounded-2xl p-6 relative overflow-hidden">
         <div className="flex items-center gap-2 text-[color:var(--gold)] mb-3">
-          <Sparkles className="size-4" />
-          <span className="text-[10px] uppercase tracking-[0.25em]">Daily Astrology Insight</span>
+          <Sparkles className="size-4 shrink-0" />
+          <span className="text-[10px] uppercase tracking-[0.25em] break-words">{t("horoscope.insight_label")}</span>
         </div>
         {horoQ.isLoading || !zodiac ? (
           <div className="space-y-2 animate-pulse">
@@ -65,21 +75,23 @@ function HoroscopePage() {
             <div className="h-3 bg-white/10 rounded w-3/4" />
           </div>
         ) : horoQ.error ? (
-          <p className="text-sm text-destructive">The cosmos is quiet right now. Try again later.</p>
+          <p className="text-sm text-destructive">{t("horoscope.loading_error")}</p>
         ) : (
-          <p className="text-[15px] leading-relaxed text-foreground/90 font-light">
+          <p className="text-[15px] leading-relaxed text-foreground/90 font-light break-words">
             {horoQ.data?.insight}
           </p>
         )}
         {horoQ.data?.mood && (
-          <div className="mt-4 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-            Mood · <span className="text-[color:var(--gold)]">{horoQ.data.mood}</span>
+          <div className="mt-4 text-[10px] uppercase tracking-[0.25em] text-muted-foreground break-words">
+            {t("horoscope.mood")} · <span className="text-[color:var(--gold)]">{horoQ.data.mood}</span>
           </div>
         )}
       </section>
 
       <section className="mt-5 glass rounded-2xl p-5">
-        <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Lucky Numbers</div>
+        <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3 break-words">
+          {t("horoscope.lucky_numbers")}
+        </div>
         <div className="flex justify-around">
           {(horoQ.data?.lucky_numbers ?? [0, 0, 0]).map((n, i) => (
             <div key={i} className="relative">
@@ -94,12 +106,12 @@ function HoroscopePage() {
 
       <div className="mt-10 flex justify-center">
         <Link to="/scanner"
-          className="animate-pulse-gold btn-gold rounded-full px-10 py-5 flex items-center gap-3 text-base">
-          <ScanLine className="size-5" />
-          Scan Your Palm
+          className="animate-pulse-gold btn-gold rounded-full px-8 py-5 flex items-center gap-3 text-base text-center max-w-full">
+          <ScanLine className="size-5 shrink-0" />
+          <span className="break-words">{t("horoscope.scan_cta")}</span>
         </Link>
       </div>
-      <p className="text-center mt-3 text-xs text-muted-foreground">Reveal what your hand whispers.</p>
+      <p className="text-center mt-3 text-xs text-muted-foreground break-words">{t("horoscope.tagline")}</p>
     </Shell>
   );
 }
