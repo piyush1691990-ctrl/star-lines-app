@@ -141,7 +141,7 @@ const resources = {
       terms_body: [
         "Welcome to Lumina. By using this app, you agree to these Terms of Service. Lumina provides astrology, palmistry, and Vedic chart content for entertainment, reflection, and personal insight only. Our readings are not a substitute for professional medical, legal, financial, or psychological advice.",
         "You must be at least 13 years old to use Lumina. You agree to use the app lawfully and not to upload content that violates the rights of others. You retain ownership of the images and information you upload; you grant us a limited license to process them solely to deliver your readings.",
-        "Lumina Pro subscriptions auto-renew monthly until cancelled. You can cancel anytime from your device's subscription settings; cancellation takes effect at the end of the current billing period.",
+        
         "We may update these Terms occasionally. Continued use after changes means you accept the updated Terms. For questions, contact support@lumina.app.",
       ],
     },
