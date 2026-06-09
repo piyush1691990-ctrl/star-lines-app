@@ -5,13 +5,9 @@ import { cn } from "@/lib/utils";
 export function AudioButton({
   text,
   className,
-  onLockedClick,
-  locked = false,
 }: {
   text: string;
   className?: string;
-  onLockedClick?: () => void;
-  locked?: boolean;
 }) {
   const { isPlaying, currentText, toggle } = useAudioReader();
   const active = isPlaying && currentText === text;
@@ -21,10 +17,6 @@ export function AudioButton({
       type="button"
       onClick={(e) => {
         e.stopPropagation();
-        if (locked) {
-          onLockedClick?.();
-          return;
-        }
         toggle(text);
       }}
       className={cn(

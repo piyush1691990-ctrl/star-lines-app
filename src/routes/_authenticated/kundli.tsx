@@ -2,10 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
-import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
+import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Flame, Hourglass } from "lucide-react";
 import { AudioButton } from "@/components/AudioButton";
-import { ProPaywall } from "@/components/ProPaywall";
-import { LockedReadingCard } from "@/components/LockedReadingCard";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
@@ -140,13 +138,13 @@ function KundliPage() {
             body={result.reading.lagna_life_path}
             audioText={result.reading.lagna_life_path}
           />
-          <LockedReadingCard
+          <ReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
             body={result.reading.moon_mind}
             audioText={result.reading.moon_mind}
           />
-          <LockedReadingCard
+          <ReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
             body={result.reading.karmic_influences}
@@ -515,29 +513,6 @@ function fmtYear(y: number): string {
   return String(Math.floor(y));
 }
 
-function DashaLockOverlay() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
-        className="absolute inset-0 backdrop-blur-md bg-gradient-to-b from-black/40 via-black/50 to-black/70 flex flex-col items-center justify-center gap-2 cursor-pointer"
-      >
-        <div
-          className="size-10 rounded-full grid place-items-center border border-[color:var(--gold)]/60 bg-black/50"
-          style={{ boxShadow: "0 0 20px color-mix(in oklab, var(--gold) 55%, transparent)" }}
-        >
-          <Lock className="size-4 text-[color:var(--gold)]" />
-        </div>
-        <p className="text-[10px] uppercase tracking-[0.28em] text-[color:var(--gold)] font-semibold">
-          Unlock with Lumina Pro
-        </p>
-      </button>
-      <ProPaywall open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
 
 function DashaTimeline({ seed }: { seed: string }) {
   const { t } = useTranslation();
@@ -584,7 +559,6 @@ function DashaTimeline({ seed }: { seed: string }) {
         {periods.map((p, i) => {
           const tone = toneClasses[p.tone];
           const isCurrent = nowYear >= p.start && nowYear < p.end;
-          const locked = i > 0;
           return (
             <li key={i} className="relative pb-5 last:pb-0">
               <span
@@ -592,7 +566,7 @@ function DashaTimeline({ seed }: { seed: string }) {
                   isCurrent ? "ring-2 ring-offset-2 ring-offset-background ring-[color:var(--gold)]/70" : ""
                 }`}
               />
-              <div className={`relative glass rounded-2xl border ${tone.ring} p-4 overflow-hidden`}>
+              <div className={`glass rounded-2xl border ${tone.ring} p-4`}>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                     {fmtYear(p.start)} – {fmtYear(p.end)}
@@ -610,16 +584,15 @@ function DashaTimeline({ seed }: { seed: string }) {
                     Mahadasha
                   </span>
                 </div>
-                <p className={`mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words ${locked ? "blur-[6px] select-none" : ""}`}>
+                <p className="mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
                   {t(`dasha.readings.${p.planet}`)}
                 </p>
-                <p className={`mt-2 text-[11px] text-muted-foreground break-words ${locked ? "blur-[6px] select-none" : ""}`}>
+                <p className="mt-2 text-[11px] text-muted-foreground break-words">
                   <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
                     {t("dasha.action")}:
                   </span>
                   {t(`dasha.actions.${p.planet}`)}
                 </p>
-                {locked && <DashaLockOverlay />}
               </div>
             </li>
           );
@@ -827,8 +800,22 @@ function MatchingPanel() {
             </p>
           </div>
 
-          <LockedCard label={t("match.card_finance")} body={t("match.body_finance")} />
-          <LockedCard label={t("match.card_obstacles")} body={t("match.body_obstacles")} />
+          <div className="glass rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+              <span className="text-[10px] uppercase tracking-[0.25em]">{t("match.card_finance")}</span>
+            </div>
+            <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+              {t("match.body_finance")}
+            </p>
+          </div>
+          <div className="glass rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+              <span className="text-[10px] uppercase tracking-[0.25em]">{t("match.card_obstacles")}</span>
+            </div>
+            <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+              {t("match.body_obstacles")}
+            </p>
+          </div>
         </section>
       </div>
     );
@@ -959,33 +946,3 @@ function CompatRing({ percent }: { percent: number }) {
   );
 }
 
-function LockedCard({ label, body }: { label: string; body: string }) {
-  const { t } = useTranslation();
-  const [showPaywall, setShowPaywall] = useState(false);
-  return (
-    <>
-      <div className="relative glass rounded-2xl p-5 overflow-hidden">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-2 text-[color:var(--gold)]">
-            <Lock className="size-4" />
-            <span className="text-[10px] uppercase tracking-[0.25em]">{label}</span>
-          </div>
-          <AudioButton text={body} locked onLockedClick={() => setShowPaywall(true)} />
-        </div>
-        <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
-          {body}
-        </p>
-        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
-          <button
-            type="button"
-            onClick={() => setShowPaywall(true)}
-            className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
-          >
-            <Lock className="size-3" /> {t("match.unlock_pro")}
-          </button>
-        </div>
-      </div>
-      <ProPaywall open={showPaywall} onClose={() => setShowPaywall(false)} />
-    </>
-  );
-}

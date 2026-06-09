@@ -43,7 +43,7 @@ const resources = {
       mock_lagna: "Your Ascendant casts a luminous tone over your outward life, shaping how the world greets you. There is a quiet strength in your stride — a blend of curiosity and conviction. The road ahead asks for steady self-trust; the universe is already arranging doorways in your favor.",
       mock_moon: "The Moon weaves the inner sea of your emotions with sensitivity and depth. You feel more than you reveal, and that quiet awareness is a gift. Honor your need for sanctuary, and the mind will return to a calm, perceptive clarity that guides every choice.",
       mock_karma: "The Rahu–Ketu axis whispers of soul lessons carried across lifetimes — patterns ready to be released, and new horizons calling you forward. Old comforts may loosen so that something more authentic can root. Trust the unfolding; what falls away makes space for your true path.",
-      audio: { pro_title: "Unlock Premium AI Audio", pro_body: "Listen to advanced readings, compatibility insights, and year-by-year guidance narrated by our premium AI voice.", pro_cta: "Upgrade to Pro", pro_cancel: "Maybe later" },
+      
     },
     dasha: {
       eyebrow: "Vimshottari Dasha",
@@ -111,7 +111,6 @@ const resources = {
       body_finance: "Jupiter and Venus interplay between your charts reveals long-term wealth dynamics, joint spending patterns, and the harmony of your financial values across years of partnership.",
       card_obstacles: "Long-term Obstacles",
       body_obstacles: "Saturn and Rahu placements expose karmic friction points and the precise seasons when the union will be tested, plus the remedies that protect the bond.",
-      unlock_pro: "Unlock with Pro",
     },
     profile: {
       eyebrow: "Account",
@@ -142,7 +141,7 @@ const resources = {
       terms_body: [
         "Welcome to Lumina. By using this app, you agree to these Terms of Service. Lumina provides astrology, palmistry, and Vedic chart content for entertainment, reflection, and personal insight only. Our readings are not a substitute for professional medical, legal, financial, or psychological advice.",
         "You must be at least 13 years old to use Lumina. You agree to use the app lawfully and not to upload content that violates the rights of others. You retain ownership of the images and information you upload; you grant us a limited license to process them solely to deliver your readings.",
-        "Lumina Pro subscriptions auto-renew monthly until cancelled. You can cancel anytime from your device's subscription settings; cancellation takes effect at the end of the current billing period.",
+        
         "We may update these Terms occasionally. Continued use after changes means you accept the updated Terms. For questions, contact support@lumina.app.",
       ],
     },
@@ -249,7 +248,7 @@ const resources = {
       continue_google: "Google के साथ जारी रखें",
       check_inbox: "स्वागत है। पुष्टि के लिए अपना इनबॉक्स देखें।" },
     language: { label: "भाषा" },
-    audio: { pro_title: "प्रीमियम AI ऑडियो अनलॉक करें", pro_body: "हमारी प्रीमियम AI आवाज़ द्वारा उन्नत रीडिंग, अनुकूलता अंतर्दृष्टि और वर्ष-दर-वर्ष मार्गदर्शन सुनें।", pro_cta: "Pro में अपग्रेड करें", pro_cancel: "शायद बाद में" },
+    
   }},
   bn: { translation: {
     nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস", profile: "প্রোফাইল" },
@@ -298,7 +297,7 @@ const resources = {
       continue_google: "Google দিয়ে চালিয়ে যান",
       check_inbox: "স্বাগতম। নিশ্চিত করতে আপনার ইনবক্স দেখুন।" },
     language: { label: "ভাষা" },
-    audio: { pro_title: "প্রিমিয়াম AI অডিও আনলক করুন", pro_body: "আমাদের প্রিমিয়াম AI ভয়েস দ্বারা উন্নত রিডিং, সামঞ্জস্য অন্তর্দৃষ্টি এবং বছর-দর-বছর নির্দেশনা শুনুন।", pro_cta: "Pro তে আপগ্রেড করুন", pro_cancel: "হয়তো পরে" },
+    
   }},
   es: { translation: {
     nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial", profile: "Perfil" },
@@ -347,7 +346,7 @@ const resources = {
       continue_google: "Continuar con Google",
       check_inbox: "Bienvenido. Revisa tu correo para confirmar." },
     language: { label: "Idioma" },
-    audio: { pro_title: "Desbloquear audio premium con IA", pro_body: "Escucha lecturas avanzadas, compatibilidad y orientación año a año narrada por nuestra voz premium de IA.", pro_cta: "Actualizar a Pro", pro_cancel: "Quizás luego" },
+    
   }},
   fr: { translation: {
     nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique", profile: "Profil" },
@@ -396,7 +395,7 @@ const resources = {
       continue_google: "Continuer avec Google",
       check_inbox: "Bienvenue. Consultez votre boîte mail pour confirmer." },
     language: { label: "Langue" },
-    audio: { pro_title: "Débloquer l'audio IA Premium", pro_body: "Écoutez des lectures avancées, des insights de compatibilité et des conseils année par année narrés par notre voix IA premium.", pro_cta: "Passer à Pro", pro_cancel: "Peut-être plus tard" },
+    
   }},
   de: { translation: {
     nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf", profile: "Profil" },
@@ -445,7 +444,7 @@ const resources = {
       continue_google: "Mit Google fortfahren",
       check_inbox: "Willkommen. Bitte E-Mail zur Bestätigung prüfen." },
     language: { label: "Sprache" },
-    audio: { pro_title: "Premium-KI-Audio freischalten", pro_body: "Hören Sie sich von unserer Premium-KI-Stimme erzählte erweiterte Lesungen, Kompatibilitätseinblicke und Jahres-Jahres-Leitfäden an.", pro_cta: "Auf Pro upgraden", pro_cancel: "Vielleicht später" },
+    
   }},
 };
 
