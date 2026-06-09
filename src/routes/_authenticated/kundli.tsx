@@ -81,6 +81,9 @@ function KundliPage() {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [hour, setHour] = useState("");
+  const [minute, setMinute] = useState("");
+  const [ampm, setAmpm] = useState<"AM" | "PM">("AM");
   const [place, setPlace] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<KundliResult | null>(null);
