@@ -36,7 +36,7 @@ function HistoryPage() {
       ) : (
         <ul className="space-y-3">
           {q.data.map((r) => {
-            const date = new Date(r.scanned_at).toLocaleDateString(i18n.language, {
+            const date = formatDate(r.scanned_at, i18n.language, {
               month: "short", day: "numeric", year: "numeric",
             });
             return (
