@@ -41,7 +41,7 @@ function HoroscopePage() {
     staleTime: 1000 * 60 * 60 * 6,
   });
 
-  const dateLabel = new Date().toLocaleDateString(lang, {
+  const dateLabel = formatDate(new Date(), lang, {
     weekday: "long", month: "long", day: "numeric",
   });
 
