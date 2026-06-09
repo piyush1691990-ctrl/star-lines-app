@@ -135,7 +135,7 @@ export const listReadings = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
       .from("readings")
-      .select("id, status, scanned_at, heart_line_text, image_url")
+      .select("id, status, scanned_at, heart_line_text, image_url, hand")
       .order("scanned_at", { ascending: false })
       .limit(50);
     if (error) throw new Error(error.message);
