@@ -113,7 +113,7 @@ function ScannerPage() {
       </header>
 
       {!hand ? (
-        <div className="flex-1 flex flex-col gap-4 justify-center">
+        <div className="flex flex-col gap-4 mt-12">
           <button
             onClick={() => setHand("left")}
             className="glass rounded-2xl p-5 text-left transition-all hover:border-[color:var(--gold)]/40 active:scale-[0.98]">
