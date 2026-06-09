@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedScannerRouteImport } from './routes/_authenticated/scanner'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedKundliRouteImport } from './routes/_authenticated/kundli'
 import { Route as AuthenticatedHoroscopeRouteImport } from './routes/_authenticated/horoscope'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedResultsIdRouteImport } from './routes/_authenticated/results.$id'
@@ -42,6 +43,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKundliRoute = AuthenticatedKundliRouteImport.update({
+  id: '/kundli',
+  path: '/kundli',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHoroscopeRoute = AuthenticatedHoroscopeRouteImport.update({
   id: '/horoscope',
   path: '/horoscope',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/horoscope': typeof AuthenticatedHoroscopeRoute
+  '/kundli': typeof AuthenticatedKundliRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/scanner': typeof AuthenticatedScannerRoute
   '/results/$id': typeof AuthenticatedResultsIdRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/horoscope': typeof AuthenticatedHoroscopeRoute
+  '/kundli': typeof AuthenticatedKundliRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/scanner': typeof AuthenticatedScannerRoute
   '/results/$id': typeof AuthenticatedResultsIdRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/horoscope': typeof AuthenticatedHoroscopeRoute
+  '/_authenticated/kundli': typeof AuthenticatedKundliRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/scanner': typeof AuthenticatedScannerRoute
   '/_authenticated/results/$id': typeof AuthenticatedResultsIdRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/history'
     | '/horoscope'
+    | '/kundli'
     | '/onboarding'
     | '/scanner'
     | '/results/$id'
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/history'
     | '/horoscope'
+    | '/kundli'
     | '/onboarding'
     | '/scanner'
     | '/results/$id'
@@ -113,6 +124,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/history'
     | '/_authenticated/horoscope'
+    | '/_authenticated/kundli'
     | '/_authenticated/onboarding'
     | '/_authenticated/scanner'
     | '/_authenticated/results/$id'
@@ -161,6 +173,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/kundli': {
+      id: '/_authenticated/kundli'
+      path: '/kundli'
+      fullPath: '/kundli'
+      preLoaderRoute: typeof AuthenticatedKundliRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/horoscope': {
       id: '/_authenticated/horoscope'
       path: '/horoscope'
@@ -188,6 +207,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedHoroscopeRoute: typeof AuthenticatedHoroscopeRoute
+  AuthenticatedKundliRoute: typeof AuthenticatedKundliRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedScannerRoute: typeof AuthenticatedScannerRoute
   AuthenticatedResultsIdRoute: typeof AuthenticatedResultsIdRoute
@@ -196,6 +216,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedHoroscopeRoute: AuthenticatedHoroscopeRoute,
+  AuthenticatedKundliRoute: AuthenticatedKundliRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedScannerRoute: AuthenticatedScannerRoute,
   AuthenticatedResultsIdRoute: AuthenticatedResultsIdRoute,
