@@ -395,7 +395,7 @@ const resources = {
       continue_google: "Continuer avec Google",
       check_inbox: "Bienvenue. Consultez votre boîte mail pour confirmer." },
     language: { label: "Langue" },
-    audio: { pro_title: "Débloquer l'audio IA Premium", pro_body: "Écoutez des lectures avancées, des insights de compatibilité et des conseils année par année narrés par notre voix IA premium.", pro_cta: "Passer à Pro", pro_cancel: "Peut-être plus tard" },
+    
   }},
   de: { translation: {
     nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf", profile: "Profil" },
