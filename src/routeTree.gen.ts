@@ -54,11 +54,6 @@ const AuthenticatedKundliRoute = AuthenticatedKundliRouteImport.update({
   path: '/kundli',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedHoroscopeRoute = AuthenticatedHoroscopeRouteImport.update({
   id: '/horoscope',
   path: '/horoscope',
