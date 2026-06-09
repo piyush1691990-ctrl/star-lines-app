@@ -143,6 +143,8 @@ function KundliPage() {
             body={result.reading.karmic_influences}
           />
         </section>
+
+        <DashaTimeline seed={`${name}|${date}|${time}|${place}`} />
       </Shell>
     );
   }
