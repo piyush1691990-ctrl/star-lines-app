@@ -20,6 +20,27 @@ jobs:
       - name: Compile Production Build
         run: npm run build
 
+      - name: Auto-Detect Web Directory & Copy Assets
+        run: |
+          if [ -d "dist" ] && [ -f "dist/index.html" ]; then
+            echo "Found assets in dist folder."
+          elif [ -d ".vite" ] && [ -f ".vite/index.html" ]; then
+            echo "Found assets in .vite folder. Copying to dist..."
+            mkdir -p dist && cp -r .vite/* dist/
+          elif [ -d "build" ] && [ -f "build/index.html" ]; then
+            echo "Found assets in build folder. Copying to dist..."
+            mkdir -p dist && cp -r build/* dist/
+          else
+            echo "Scanning directories for index.html..."
+            TARGET_DIR=$(find . -name "index.html" -not -path "/node_modules/" -not -path "./public/*" | head -n 1 | xargs dirname)
+            if [ ! -z "$TARGET_DIR" ]; then
+              echo "Found index.html in $TARGET_DIR. Copying to dist..."
+              mkdir -p dist && cp -r $TARGET_DIR/* dist/
+            else
+              echo "Error: Could not automatically locate production web assets!" && exit 1
+            fi
+          fi
+
       - name: Add Capacitor Core Framework
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
 
