@@ -34,11 +34,29 @@ function HoroscopePage() {
   const date = todayStr();
   const lang = i18n.language;
 
+  const cacheKey = zodiac ? `lumina:horo:${zodiac}:${date}:${lang}` : "";
+  const cached = (() => {
+    if (!cacheKey || typeof window === "undefined") return undefined;
+    try {
+      const raw = window.localStorage.getItem(cacheKey);
+      return raw ? JSON.parse(raw) : undefined;
+    } catch { return undefined; }
+  })();
+
   const horoQ = useQuery({
     queryKey: ["horoscope", zodiac, date, lang],
-    queryFn: () => fetchHoroscope({ data: { zodiac: zodiac!, date, language: languageName(lang) } }),
-    enabled: !!zodiac,
-    staleTime: 1000 * 60 * 60 * 6,
+    queryFn: async () => {
+      const r = await fetchHoroscope({ data: { zodiac: zodiac!, date, language: languageName(lang) } });
+      try { window.localStorage.setItem(cacheKey, JSON.stringify(r)); } catch { /* ignore */ }
+      return r;
+    },
+    enabled: !!zodiac && !cached,
+    initialData: cached,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
   });
 
   const dateLabel = formatDate(new Date(), lang, {
