@@ -43,6 +43,7 @@ const resources = {
       mock_lagna: "Your Ascendant casts a luminous tone over your outward life, shaping how the world greets you. There is a quiet strength in your stride — a blend of curiosity and conviction. The road ahead asks for steady self-trust; the universe is already arranging doorways in your favor.",
       mock_moon: "The Moon weaves the inner sea of your emotions with sensitivity and depth. You feel more than you reveal, and that quiet awareness is a gift. Honor your need for sanctuary, and the mind will return to a calm, perceptive clarity that guides every choice.",
       mock_karma: "The Rahu–Ketu axis whispers of soul lessons carried across lifetimes — patterns ready to be released, and new horizons calling you forward. Old comforts may loosen so that something more authentic can root. Trust the unfolding; what falls away makes space for your true path.",
+      audio: { pro_title: "Unlock Premium AI Audio", pro_body: "Listen to advanced readings, compatibility insights, and year-by-year guidance narrated by our premium AI voice.", pro_cta: "Upgrade to Pro", pro_cancel: "Maybe later" },
     },
     dasha: {
       eyebrow: "Vimshottari Dasha",
