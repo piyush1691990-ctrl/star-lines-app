@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useState, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
-import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft } from "lucide-react";
+import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
