@@ -144,7 +144,7 @@ const resources = {
     language: { label: "भाषा" },
   }},
   bn: { translation: {
-    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", history: "ইতিহাস" },
+    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস" },
     brand: "লুমিনা",
     common: { try_again: "আবার চেষ্টা করুন", or: "অথবা", begin: "শুরু করুন", scan_now: "এখনই স্ক্যান করুন",
       back_home: "মূল পাতায়", error_title: "একটি মহাজাগতিক ব্যাঘাত",
