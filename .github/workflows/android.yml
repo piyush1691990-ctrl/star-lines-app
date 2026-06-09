@@ -53,7 +53,7 @@ jobs:
       - name: Sync Frontend Code Assets
         run: npx cap sync
 
-      - name: Setup Java Environment
+      - name: Setup Java Environment (JDK 21)
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
@@ -63,6 +63,8 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          export PATH=$JAVA_HOME/bin:$PATH
           ./gradlew bundleRelease
 
       - name: Save and Export Production AAB File
