@@ -144,6 +144,3 @@ function LockedPalmCard() {
     </>
   );
 }
-    </Shell>
-  );
-}
