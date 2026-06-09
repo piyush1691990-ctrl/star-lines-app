@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
 import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
+import { AudioButton } from "@/components/AudioButton";
+import { ProPaywall } from "@/components/ProPaywall";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
@@ -135,16 +137,19 @@ function KundliPage() {
             icon={<Compass className="size-4" />}
             label={t("kundli.card_lagna")}
             body={result.reading.lagna_life_path}
+            audioText={result.reading.lagna_life_path}
           />
           <ReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
             body={result.reading.moon_mind}
+            audioText={result.reading.moon_mind}
           />
           <ReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
             body={result.reading.karmic_influences}
+            audioText={result.reading.karmic_influences}
           />
         </section>
 
@@ -346,13 +351,16 @@ function Field({
 }
 
 function ReadingCard({
-  icon, label, body,
-}: { icon: React.ReactNode; label: string; body: string }) {
+  icon, label, body, audioText,
+}: { icon: React.ReactNode; label: string; body: string; audioText?: string }) {
   return (
     <section className="glass rounded-2xl p-5">
-      <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
-        {icon}
-        <span className="text-[10px] uppercase tracking-[0.25em] break-words">{label}</span>
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 text-[color:var(--gold)]">
+          {icon}
+          <span className="text-[10px] uppercase tracking-[0.25em] break-words">{label}</span>
+        </div>
+        {audioText && <AudioButton text={audioText} />}
       </div>
       <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
         {body}
@@ -926,32 +934,31 @@ function CompatRing({ percent }: { percent: number }) {
 
 function LockedCard({ label, body }: { label: string; body: string }) {
   const { t } = useTranslation();
+  const [showPaywall, setShowPaywall] = useState(false);
   return (
-    <div className="relative glass rounded-2xl p-5 overflow-hidden">
-      <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
-        <Lock className="size-4" />
-        <span className="text-[10px] uppercase tracking-[0.25em]">{label}</span>
+    <>
+      <div className="relative glass rounded-2xl p-5 overflow-hidden">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2 text-[color:var(--gold)]">
+            <Lock className="size-4" />
+            <span className="text-[10px] uppercase tracking-[0.25em]">{label}</span>
+          </div>
+          <AudioButton text={body} locked onLockedClick={() => setShowPaywall(true)} />
+        </div>
+        <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
+          {body}
+        </p>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
+          <button
+            type="button"
+            onClick={() => setShowPaywall(true)}
+            className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
+          >
+            <Lock className="size-3" /> {t("match.unlock_pro")}
+          </button>
+        </div>
       </div>
-      <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
-        {body}
-      </p>
-      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
-        <button
-          type="button"
-          onClick={() => toastUpgrade()}
-          className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
-        >
-          <Lock className="size-3" /> {t("match.unlock_pro")}
-        </button>
-      </div>
-    </div>
+      <ProPaywall open={showPaywall} onClose={() => setShowPaywall(false)} />
+    </>
   );
-}
-
-function toastUpgrade() {
-  import("sonner").then(({ toast }) => {
-    toast("Lumina Pro · Coming soon", {
-      description: "Unlock all premium readings for ₹99 / month.",
-    });
-  });
 }

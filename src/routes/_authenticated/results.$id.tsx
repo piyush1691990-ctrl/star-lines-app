@@ -5,8 +5,10 @@ import { useTranslation } from "react-i18next";
 import { getReading, analyzePalm } from "@/lib/palmistry.functions";
 import { languageName } from "@/lib/i18n";
 import { Shell } from "@/components/Shell";
-import { useEffect, useRef } from "react";
-import { Heart, Brain, Flame } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Heart, Brain, Flame, Lock, Sparkles } from "lucide-react";
+import { AudioButton } from "@/components/AudioButton";
+import { ProPaywall } from "@/components/ProPaywall";
 
 export const Route = createFileRoute("/_authenticated/results/$id")({
   component: ResultsPage,
@@ -74,14 +76,17 @@ function ResultsPage() {
           const text = (q.data as any)?.[key] as string | null | undefined;
           return (
             <article key={key} className="glass rounded-2xl p-5">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="size-9 rounded-full grid place-items-center border border-[color:var(--gold)]/40 bg-black/40 shrink-0">
-                  <Icon className="size-4 text-[color:var(--gold)]" />
+              <div className="flex items-center justify-between gap-3 mb-2">
+                <div className="flex items-center gap-3">
+                  <div className="size-9 rounded-full grid place-items-center border border-[color:var(--gold)]/40 bg-black/40 shrink-0">
+                    <Icon className="size-4 text-[color:var(--gold)]" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-lg leading-tight break-words">{title}</h2>
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1 break-words">{subtitle}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h2 className="font-display text-lg leading-tight break-words">{title}</h2>
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1 break-words">{subtitle}</p>
-                </div>
+                {text && <AudioButton text={text} />}
               </div>
               {text ? (
                 <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">{text}</p>
@@ -95,7 +100,47 @@ function ResultsPage() {
             </article>
           );
         })}
+
+        <LockedPalmCard />
       </div>
     </Shell>
+  );
+}
+
+function LockedPalmCard() {
+  const { t } = useTranslation();
+  const [showPaywall, setShowPaywall] = useState(false);
+  const lockedText = "Your Fate Line reveals the deeper arc of your career, major life transitions, and the turning points written into your palm. Unlock the full reading to discover the years when destiny accelerates and the doors that await your knock.";
+
+  return (
+    <>
+      <div className="relative glass rounded-2xl p-5 overflow-hidden">
+        <div className="flex items-center justify-between gap-3 mb-2">
+          <div className="flex items-center gap-3">
+            <div className="size-9 rounded-full grid place-items-center border border-[color:var(--gold)]/40 bg-black/40 shrink-0">
+              <Sparkles className="size-4 text-[color:var(--gold)]" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display text-lg leading-tight break-words">Fate Line</h2>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mt-1 break-words">Career & Destiny</p>
+            </div>
+          </div>
+          <AudioButton text={lockedText} locked onLockedClick={() => setShowPaywall(true)} />
+        </div>
+        <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
+          {lockedText}
+        </p>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
+          <button
+            type="button"
+            onClick={() => setShowPaywall(true)}
+            className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
+          >
+            <Lock className="size-3" /> {t("match.unlock_pro")}
+          </button>
+        </div>
+      </div>
+      <ProPaywall open={showPaywall} onClose={() => setShowPaywall(false)} />
+    </>
   );
 }
