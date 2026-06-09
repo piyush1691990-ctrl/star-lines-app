@@ -111,7 +111,6 @@ const resources = {
       body_finance: "Jupiter and Venus interplay between your charts reveals long-term wealth dynamics, joint spending patterns, and the harmony of your financial values across years of partnership.",
       card_obstacles: "Long-term Obstacles",
       body_obstacles: "Saturn and Rahu placements expose karmic friction points and the precise seasons when the union will be tested, plus the remedies that protect the bond.",
-      unlock_pro: "Unlock with Pro",
     },
     profile: {
       eyebrow: "Account",
