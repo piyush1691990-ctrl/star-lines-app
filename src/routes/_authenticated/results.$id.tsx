@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Heart, Brain, Flame, Lock, Sparkles } from "lucide-react";
 import { AudioButton } from "@/components/AudioButton";
 import { ProPaywall } from "@/components/ProPaywall";
+import { LockedReadingCard } from "@/components/LockedReadingCard";
 
 export const Route = createFileRoute("/_authenticated/results/$id")({
   component: ResultsPage,
@@ -72,8 +73,20 @@ function ResultsPage() {
       )}
 
       <div className="mt-6 space-y-4">
-        {CARDS.map(({ key, title, subtitle, icon: Icon }) => {
+        {CARDS.map(({ key, title, subtitle, icon: Icon }, idx) => {
           const text = (q.data as any)?.[key] as string | null | undefined;
+          // First card (Heart Line) is free. Subsequent cards are Pro-locked once loaded.
+          if (idx > 0 && text) {
+            return (
+              <LockedReadingCard
+                key={key}
+                icon={<Icon className="size-4" />}
+                label={`${title} · ${subtitle}`}
+                body={text}
+                audioText={text}
+              />
+            );
+          }
           return (
             <article key={key} className="glass rounded-2xl p-5">
               <div className="flex items-center justify-between gap-3 mb-2">

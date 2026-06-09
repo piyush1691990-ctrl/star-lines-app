@@ -5,6 +5,7 @@ import { Shell } from "@/components/Shell";
 import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
 import { AudioButton } from "@/components/AudioButton";
 import { ProPaywall } from "@/components/ProPaywall";
+import { LockedReadingCard } from "@/components/LockedReadingCard";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
@@ -139,13 +140,13 @@ function KundliPage() {
             body={result.reading.lagna_life_path}
             audioText={result.reading.lagna_life_path}
           />
-          <ReadingCard
+          <LockedReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
             body={result.reading.moon_mind}
             audioText={result.reading.moon_mind}
           />
-          <ReadingCard
+          <LockedReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
             body={result.reading.karmic_influences}
@@ -514,6 +515,30 @@ function fmtYear(y: number): string {
   return String(Math.floor(y));
 }
 
+function DashaLockOverlay() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
+        className="absolute inset-0 backdrop-blur-md bg-gradient-to-b from-black/40 via-black/50 to-black/70 flex flex-col items-center justify-center gap-2 cursor-pointer"
+      >
+        <div
+          className="size-10 rounded-full grid place-items-center border border-[color:var(--gold)]/60 bg-black/50"
+          style={{ boxShadow: "0 0 20px color-mix(in oklab, var(--gold) 55%, transparent)" }}
+        >
+          <Lock className="size-4 text-[color:var(--gold)]" />
+        </div>
+        <p className="text-[10px] uppercase tracking-[0.28em] text-[color:var(--gold)] font-semibold">
+          Unlock with Lumina Pro
+        </p>
+      </button>
+      <ProPaywall open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
+
 function DashaTimeline({ seed }: { seed: string }) {
   const { t } = useTranslation();
   const periods = buildDashaPeriods(seed);
@@ -559,6 +584,7 @@ function DashaTimeline({ seed }: { seed: string }) {
         {periods.map((p, i) => {
           const tone = toneClasses[p.tone];
           const isCurrent = nowYear >= p.start && nowYear < p.end;
+          const locked = i > 0;
           return (
             <li key={i} className="relative pb-5 last:pb-0">
               <span
@@ -566,7 +592,7 @@ function DashaTimeline({ seed }: { seed: string }) {
                   isCurrent ? "ring-2 ring-offset-2 ring-offset-background ring-[color:var(--gold)]/70" : ""
                 }`}
               />
-              <div className={`glass rounded-2xl border ${tone.ring} p-4`}>
+              <div className={`relative glass rounded-2xl border ${tone.ring} p-4 overflow-hidden`}>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                     {fmtYear(p.start)} – {fmtYear(p.end)}
@@ -584,15 +610,16 @@ function DashaTimeline({ seed }: { seed: string }) {
                     Mahadasha
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
+                <p className={`mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words ${locked ? "blur-[6px] select-none" : ""}`}>
                   {t(`dasha.readings.${p.planet}`)}
                 </p>
-                <p className="mt-2 text-[11px] text-muted-foreground break-words">
+                <p className={`mt-2 text-[11px] text-muted-foreground break-words ${locked ? "blur-[6px] select-none" : ""}`}>
                   <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
                     {t("dasha.action")}:
                   </span>
                   {t(`dasha.actions.${p.planet}`)}
                 </p>
+                {locked && <DashaLockOverlay />}
               </div>
             </li>
           );
