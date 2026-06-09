@@ -335,3 +335,150 @@ function KundliChart({ placements }: { placements: Placement[] }) {
     </div>
   );
 }
+
+// ---------- Vimshottari Dasha Timeline ----------
+
+const DASHA_SEQUENCE: { planet: Planet; years: number }[] = [
+  { planet: "Ketu",    years: 7 },
+  { planet: "Venus",   years: 20 },
+  { planet: "Sun",     years: 6 },
+  { planet: "Moon",    years: 10 },
+  { planet: "Mars",    years: 7 },
+  { planet: "Rahu",    years: 18 },
+  { planet: "Jupiter", years: 16 },
+  { planet: "Saturn",  years: 19 },
+  { planet: "Mercury", years: 17 },
+];
+
+const PHASE_TONE: Record<Exclude<Planet, "Lagna">, "golden" | "testing" | "neutral"> = {
+  Jupiter: "golden", Venus: "golden", Mercury: "golden", Moon: "golden",
+  Saturn: "testing", Mars: "testing", Rahu: "testing", Ketu: "testing",
+  Sun: "neutral",
+};
+
+function seedHash(seed: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+type Period = {
+  planet: Exclude<Planet, "Lagna">;
+  start: number; // year (decimal)
+  end: number;
+  tone: "golden" | "testing" | "neutral";
+};
+
+function buildDashaPeriods(seed: string, count = 6): Period[] {
+  const h = seedHash(seed);
+  const startIdx = h % DASHA_SEQUENCE.length;
+  const now = new Date();
+  const nowYear = now.getFullYear() + (now.getMonth() + now.getDate() / 31) / 12;
+  // Offset into current mahadasha (0–full years)
+  const currentSpan = DASHA_SEQUENCE[startIdx].years;
+  const offset = ((h >>> 8) % 1000) / 1000 * currentSpan;
+  let cursor = nowYear - offset;
+  const out: Period[] = [];
+  for (let i = 0; i < count; i++) {
+    const { planet, years } = DASHA_SEQUENCE[(startIdx + i) % DASHA_SEQUENCE.length];
+    const p = planet as Exclude<Planet, "Lagna">;
+    out.push({ planet: p, start: cursor, end: cursor + years, tone: PHASE_TONE[p] });
+    cursor += years;
+  }
+  return out;
+}
+
+function fmtYear(y: number): string {
+  return String(Math.floor(y));
+}
+
+function DashaTimeline({ seed }: { seed: string }) {
+  const { t } = useTranslation();
+  const periods = buildDashaPeriods(seed);
+  const nowYear = new Date().getFullYear() + new Date().getMonth() / 12;
+
+  const toneClasses: Record<Period["tone"], { ring: string; dot: string; chip: string; label: string }> = {
+    golden: {
+      ring: "border-[color:var(--gold)]/60",
+      dot: "bg-[color:var(--gold)] shadow-[0_0_16px_color-mix(in_oklab,var(--gold)_70%,transparent)]",
+      chip: "bg-[color:var(--gold)]/15 text-[color:var(--gold)] border-[color:var(--gold)]/40",
+      label: t("dasha.phase_golden"),
+    },
+    testing: {
+      ring: "border-violet-400/40",
+      dot: "bg-violet-400 shadow-[0_0_14px_rgba(167,139,250,0.6)]",
+      chip: "bg-violet-500/15 text-violet-200 border-violet-400/40",
+      label: t("dasha.phase_testing"),
+    },
+    neutral: {
+      ring: "border-white/15",
+      dot: "bg-white/70",
+      chip: "bg-white/10 text-foreground/80 border-white/20",
+      label: t("dasha.phase_neutral"),
+    },
+  };
+
+  return (
+    <section className="mt-8">
+      <header className="mb-4">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--gold)]">
+          {t("dasha.eyebrow")}
+        </p>
+        <h2 className="font-display text-2xl gold-text mt-1 break-words">
+          {t("dasha.title")}
+        </h2>
+        <p className="text-xs text-muted-foreground mt-1 break-words">
+          {t("dasha.subtitle")}
+        </p>
+      </header>
+
+      <ol className="relative pl-6">
+        <span className="absolute left-2 top-1 bottom-1 w-px bg-gradient-to-b from-[color:var(--gold)]/60 via-violet-400/40 to-transparent" />
+        {periods.map((p, i) => {
+          const tone = toneClasses[p.tone];
+          const isCurrent = nowYear >= p.start && nowYear < p.end;
+          return (
+            <li key={i} className="relative pb-5 last:pb-0">
+              <span
+                className={`absolute -left-[18px] top-2 size-3 rounded-full ${tone.dot} ${
+                  isCurrent ? "ring-2 ring-offset-2 ring-offset-background ring-[color:var(--gold)]/70" : ""
+                }`}
+              />
+              <div className={`glass rounded-2xl border ${tone.ring} p-4`}>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                    {fmtYear(p.start)} – {fmtYear(p.end)}
+                    {isCurrent && (
+                      <span className="ml-2 text-[10px] text-[color:var(--gold)]">• now</span>
+                    )}
+                  </div>
+                  <span className={`text-[10px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full border ${tone.chip}`}>
+                    {tone.label}
+                  </span>
+                </div>
+                <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                  <span className="font-display text-lg gold-text">{p.planet}</span>
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                    Mahadasha
+                  </span>
+                </div>
+                <p className="mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
+                  {t(`dasha.readings.${p.planet}`)}
+                </p>
+                <p className="mt-2 text-[11px] text-muted-foreground break-words">
+                  <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
+                    {t("dasha.action")}:
+                  </span>
+                  {t(`dasha.actions.${p.planet}`)}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
