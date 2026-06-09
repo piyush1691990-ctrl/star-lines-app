@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { listReadings } from "@/lib/palmistry.functions";
 import { Shell } from "@/components/Shell";
+import { formatDate } from "@/lib/utils";
 import { ScanLine } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/history")({
