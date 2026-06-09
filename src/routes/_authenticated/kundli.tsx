@@ -800,8 +800,22 @@ function MatchingPanel() {
             </p>
           </div>
 
-          <LockedCard label={t("match.card_finance")} body={t("match.body_finance")} />
-          <LockedCard label={t("match.card_obstacles")} body={t("match.body_obstacles")} />
+          <div className="glass rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+              <span className="text-[10px] uppercase tracking-[0.25em]">{t("match.card_finance")}</span>
+            </div>
+            <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+              {t("match.body_finance")}
+            </p>
+          </div>
+          <div className="glass rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+              <span className="text-[10px] uppercase tracking-[0.25em]">{t("match.card_obstacles")}</span>
+            </div>
+            <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+              {t("match.body_obstacles")}
+            </p>
+          </div>
         </section>
       </div>
     );
