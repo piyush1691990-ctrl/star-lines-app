@@ -513,29 +513,6 @@ function fmtYear(y: number): string {
   return String(Math.floor(y));
 }
 
-function DashaLockOverlay() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
-        className="absolute inset-0 backdrop-blur-md bg-gradient-to-b from-black/40 via-black/50 to-black/70 flex flex-col items-center justify-center gap-2 cursor-pointer"
-      >
-        <div
-          className="size-10 rounded-full grid place-items-center border border-[color:var(--gold)]/60 bg-black/50"
-          style={{ boxShadow: "0 0 20px color-mix(in oklab, var(--gold) 55%, transparent)" }}
-        >
-          <Lock className="size-4 text-[color:var(--gold)]" />
-        </div>
-        <p className="text-[10px] uppercase tracking-[0.28em] text-[color:var(--gold)] font-semibold">
-          Unlock with Lumina Pro
-        </p>
-      </button>
-      <ProPaywall open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
 
 function DashaTimeline({ seed }: { seed: string }) {
   const { t } = useTranslation();
