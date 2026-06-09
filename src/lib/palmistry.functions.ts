@@ -47,7 +47,7 @@ export const analyzePalm = createServerFn({ method: "POST" })
 
     const { data: reading, error: rErr } = await context.supabase
       .from("readings")
-      .select("id, user_id, image_url, status")
+      .select("id, user_id, image_url, status, hand")
       .eq("id", data.readingId)
       .single();
     if (rErr || !reading) throw new Error("Reading not found.");
@@ -58,6 +58,13 @@ export const analyzePalm = createServerFn({ method: "POST" })
       .storage.from("palm-scans")
       .createSignedUrl(reading.image_url, 60 * 10);
     if (sErr || !signed?.signedUrl) throw new Error("Could not access image.");
+
+    const hand = reading.hand ?? "right";
+    const handLabel = hand === "left" ? "Left" : "Right";
+    const handFocus =
+      hand === "left"
+        ? "If the left hand is scanned, focus the reading on their inherited traits and inner potential."
+        : "If the right hand is scanned, focus the reading on their current actions, career trajectory, and material success.";
 
     const gateway = createLovableAiGatewayProvider(key);
 
@@ -71,7 +78,8 @@ export const analyzePalm = createServerFn({ method: "POST" })
           `Keep the tone modern, encouraging, and deeply insightful. ` +
           `IMPORTANT: Write the values for "heart_line", "head_line", and "life_line" entirely in ${data.language}. ` +
           `Use natural, fluent ${data.language} — never English unless the target language is English. ` +
-          `The JSON keys themselves stay in English.`,
+          `The JSON keys themselves stay in English. ` +
+          `The user has scanned their ${handLabel} hand. ${handFocus}`,
         messages: [
           {
             role: "user",
