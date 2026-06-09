@@ -137,16 +137,19 @@ function KundliPage() {
             icon={<Compass className="size-4" />}
             label={t("kundli.card_lagna")}
             body={result.reading.lagna_life_path}
+            audioText={result.reading.lagna_life_path}
           />
           <ReadingCard
             icon={<Moon className="size-4" />}
             label={t("kundli.card_moon")}
             body={result.reading.moon_mind}
+            audioText={result.reading.moon_mind}
           />
           <ReadingCard
             icon={<Sun className="size-4" />}
             label={t("kundli.card_karma")}
             body={result.reading.karmic_influences}
+            audioText={result.reading.karmic_influences}
           />
         </section>
 
