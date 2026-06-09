@@ -248,7 +248,7 @@ const resources = {
       continue_google: "Google के साथ जारी रखें",
       check_inbox: "स्वागत है। पुष्टि के लिए अपना इनबॉक्स देखें।" },
     language: { label: "भाषा" },
-    audio: { pro_title: "प्रीमियम AI ऑडियो अनलॉक करें", pro_body: "हमारी प्रीमियम AI आवाज़ द्वारा उन्नत रीडिंग, अनुकूलता अंतर्दृष्टि और वर्ष-दर-वर्ष मार्गदर्शन सुनें।", pro_cta: "Pro में अपग्रेड करें", pro_cancel: "शायद बाद में" },
+    
   }},
   bn: { translation: {
     nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস", profile: "প্রোফাইল" },
