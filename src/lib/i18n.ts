@@ -192,7 +192,7 @@ const resources = {
     language: { label: "ভাষা" },
   }},
   es: { translation: {
-    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", history: "Historial" },
+    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial" },
     brand: "Lumina",
     common: { try_again: "Intentar de nuevo", or: "O", begin: "Comenzar", scan_now: "Escanear ahora",
       back_home: "Volver al inicio", error_title: "Una perturbación cósmica",
