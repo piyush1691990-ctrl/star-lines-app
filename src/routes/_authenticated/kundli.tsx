@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Shell } from "@/components/Shell";
-import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft } from "lucide-react";
+import { Sparkles, Calendar, Clock, MapPin, Moon, Sun, Compass, ArrowLeft, Heart, Lock, Flame, Hourglass } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/kundli")({
   component: KundliPage,
@@ -77,6 +77,7 @@ const PLANET_CODE: Record<string, string> = {
 
 function KundliPage() {
   const { t } = useTranslation();
+  const [tab, setTab] = useState<"chart" | "matching">("chart");
 
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
@@ -147,6 +148,8 @@ function KundliPage() {
           />
         </section>
 
+        <DoshaCard seed={`${name}|${date}|${time}|${place}`} dob={date} />
+
         <DashaTimeline seed={`${name}|${date}|${time}|${place}`} />
       </Shell>
     );
@@ -154,7 +157,7 @@ function KundliPage() {
 
   return (
     <Shell>
-      <header className="pt-6 pb-6">
+      <header className="pt-6 pb-4">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           {t("kundli.eyebrow")}
         </p>
@@ -166,7 +169,36 @@ function KundliPage() {
         </p>
       </header>
 
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-full glass mb-5">
+        <button
+          type="button"
+          onClick={() => setTab("chart")}
+          className={`py-2 rounded-full text-[11px] uppercase tracking-[0.2em] transition-colors ${
+            tab === "chart"
+              ? "bg-[color:var(--gold)] text-black font-semibold"
+              : "text-muted-foreground"
+          }`}
+        >
+          {t("kundli.tab_chart")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("matching")}
+          className={`py-2 rounded-full text-[11px] uppercase tracking-[0.2em] transition-colors ${
+            tab === "matching"
+              ? "bg-[color:var(--gold)] text-black font-semibold"
+              : "text-muted-foreground"
+          }`}
+        >
+          {t("kundli.tab_matching")}
+        </button>
+      </div>
+
+      {tab === "matching" ? (
+        <MatchingPanel />
+      ) : (
       <form onSubmit={onSubmit} className="glass rounded-2xl p-5 space-y-4">
+
         <Field icon={<Sparkles className="size-4" />} label={t("kundli.name")}>
           <input
             type="text"
@@ -293,6 +325,7 @@ function KundliPage() {
           </span>
         </button>
       </form>
+      )}
     </Shell>
   );
 }
@@ -559,4 +592,366 @@ function DashaTimeline({ seed }: { seed: string }) {
       </ol>
     </section>
   );
+}
+
+// ---------- Doshas (Manglik + Sade Sati) ----------
+
+function DoshaCard({ seed, dob }: { seed: string; dob: string }) {
+  const { t } = useTranslation();
+  const h = seedHash(seed);
+  const isManglik = (h % 5) < 2; // ~40%
+  const severity = isManglik ? (h % 100) / 100 : 0;
+
+  // Sade Sati 7.5-year window centered on a deterministic phase
+  const now = new Date();
+  const dobDate = dob ? new Date(dob) : now;
+  const dobYear = dobDate.getFullYear();
+  // Approximate Saturn cycle (~29.5 yr); pick the cycle nearest to now
+  const cycleStart = dobYear + Math.floor((now.getFullYear() - dobYear) / 29.5) * 29.5;
+  const start = cycleStart + ((h >>> 4) % 30) - 5;
+  const peak = start + 2.5;
+  const end = start + 7.5;
+  const nowYear = now.getFullYear() + now.getMonth() / 12;
+  const inSadeSati = nowYear >= start && nowYear <= end;
+  const progress = Math.max(0, Math.min(1, (nowYear - start) / 7.5)) * 100;
+
+  return (
+    <section className="mt-8">
+      <header className="mb-4">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--gold)]">
+          {t("dosha.eyebrow")}
+        </p>
+        <h2 className="font-display text-2xl gold-text mt-1 break-words">
+          {t("dosha.title")}
+        </h2>
+      </header>
+
+      {/* Manglik */}
+      <div className="glass rounded-2xl p-5">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0">
+            <Flame className="size-4 text-red-300" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              {t("dosha.manglik_label")}
+            </p>
+            <p className="font-display text-lg break-words">
+              {isManglik
+                ? severity > 0.6 ? t("dosha.manglik_high") : t("dosha.manglik_mild")
+                : t("dosha.manglik_none")}
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
+          {isManglik ? t("dosha.manglik_body") : t("dosha.manglik_body_none")}
+        </p>
+        <p className="mt-2 text-[11px] text-muted-foreground break-words">
+          <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
+            {t("dosha.remedy")}:
+          </span>
+          {t("dosha.manglik_remedy")}
+        </p>
+      </div>
+
+      {/* Sade Sati */}
+      <div className="glass rounded-2xl p-5 mt-4">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-xl bg-violet-500/10 border border-violet-400/30 flex items-center justify-center shrink-0">
+            <Hourglass className="size-4 text-violet-200" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              {t("dosha.sade_label")}
+            </p>
+            <p className="font-display text-lg break-words">
+              {inSadeSati ? t("dosha.sade_active") : t("dosha.sade_inactive")}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-violet-400 via-[color:var(--gold)] to-violet-400 transition-all"
+              style={{ width: `${inSadeSati ? progress : 0}%` }}
+            />
+          </div>
+          <div className="flex justify-between text-[10px] text-muted-foreground mt-2 uppercase tracking-widest">
+            <span>{Math.floor(start)}</span>
+            <span className="text-[color:var(--gold)]">{Math.floor(peak)} · peak</span>
+            <span>{Math.floor(end)}</span>
+          </div>
+        </div>
+
+        <p className="mt-3 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
+          {inSadeSati ? t("dosha.sade_body_active") : t("dosha.sade_body_inactive")}
+        </p>
+        <p className="mt-2 text-[11px] text-muted-foreground break-words">
+          <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
+            {t("dosha.remedy")}:
+          </span>
+          {t("dosha.sade_remedy")}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ---------- Compatibility (Gun Milan) ----------
+
+type PartnerDetails = {
+  name: string; date: string; hour: string; minute: string; ampm: "AM" | "PM"; place: string;
+};
+
+function emptyPartner(): PartnerDetails {
+  return { name: "", date: "", hour: "", minute: "", ampm: "AM", place: "" };
+}
+
+function isPartnerComplete(p: PartnerDetails): boolean {
+  const h = parseInt(p.hour, 10);
+  const m = parseInt(p.minute, 10);
+  return !!(p.name && p.date && p.place && h >= 1 && h <= 12 && m >= 0 && m <= 59);
+}
+
+function MatchingPanel() {
+  const { t } = useTranslation();
+  const [you, setYou] = useState<PartnerDetails>(emptyPartner());
+  const [them, setThem] = useState<PartnerDetails>(emptyPartner());
+  const [loading, setLoading] = useState(false);
+  const [score, setScore] = useState<number | null>(null);
+  const [animated, setAnimated] = useState(0);
+
+  const ready = isPartnerComplete(you) && isPartnerComplete(them) && !loading;
+
+  function onCalculate(e: FormEvent) {
+    e.preventDefault();
+    if (!ready) return;
+    setLoading(true);
+    setScore(null);
+    setAnimated(0);
+    const seed = `${you.name}|${you.date}|${you.hour}:${you.minute}${you.ampm}|${you.place}__${them.name}|${them.date}|${them.hour}:${them.minute}${them.ampm}|${them.place}`;
+    const h = seedHash(seed);
+    const value = 18 + (h % 19); // 18–36
+    window.setTimeout(() => {
+      setScore(value);
+      setLoading(false);
+    }, 1800);
+  }
+
+  useEffect(() => {
+    if (score === null) return;
+    let current = 0;
+    const target = score;
+    const step = () => {
+      current += Math.max(1, Math.round((target - current) / 6));
+      if (current >= target) {
+        setAnimated(target);
+        return;
+      }
+      setAnimated(current);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [score]);
+
+  if (score !== null) {
+    const pct = (animated / 36) * 100;
+    const label =
+      score >= 30 ? t("match.label_excellent")
+      : score >= 24 ? t("match.label_good")
+      : score >= 18 ? t("match.label_fair")
+      : t("match.label_weak");
+
+    return (
+      <div>
+        <button
+          onClick={() => { setScore(null); setAnimated(0); }}
+          className="mb-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-[color:var(--gold)] transition-colors"
+        >
+          <ArrowLeft className="size-3" /> {t("match.back")}
+        </button>
+
+        <div className="glass rounded-2xl p-6 flex flex-col items-center">
+          <CompatRing percent={pct} />
+          <p className="font-display text-3xl gold-text mt-4">{animated}/36</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mt-1">{label}</p>
+          <p className="text-[11px] text-muted-foreground mt-3 text-center break-words">
+            {you.name} <Heart className="inline size-3 mx-1 text-[color:var(--gold)]" /> {them.name}
+          </p>
+        </div>
+
+        <section className="mt-5 space-y-4">
+          <div className="glass rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+              <Heart className="size-4" />
+              <span className="text-[10px] uppercase tracking-[0.25em]">{t("match.card_emotion")}</span>
+            </div>
+            <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
+              {t("match.body_emotion")}
+            </p>
+          </div>
+
+          <LockedCard label={t("match.card_finance")} body={t("match.body_finance")} />
+          <LockedCard label={t("match.card_obstacles")} body={t("match.body_obstacles")} />
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onCalculate} className="space-y-4">
+      <PartnerForm title={t("match.you")} value={you} onChange={setYou} />
+      <PartnerForm title={t("match.partner")} value={them} onChange={setThem} />
+      <button
+        type="submit"
+        disabled={!ready}
+        className="animate-pulse-gold btn-gold rounded-full w-full py-4 text-base disabled:opacity-50 disabled:animate-none flex items-center justify-center gap-2"
+      >
+        <Heart className="size-5 shrink-0" />
+        <span className="break-words">
+          {loading ? t("match.calculating") : t("match.calculate")}
+        </span>
+      </button>
+    </form>
+  );
+}
+
+function PartnerForm({
+  title, value, onChange,
+}: { title: string; value: PartnerDetails; onChange: (p: PartnerDetails) => void }) {
+  const { t } = useTranslation();
+  const set = <K extends keyof PartnerDetails>(k: K, v: PartnerDetails[K]) =>
+    onChange({ ...value, [k]: v });
+
+  return (
+    <div className="glass rounded-2xl p-5 space-y-3">
+      <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--gold)]">{title}</p>
+
+      <Field icon={<Sparkles className="size-4" />} label={t("kundli.name")}>
+        <input
+          type="text"
+          value={value.name}
+          onChange={(e) => set("name", e.target.value)}
+          placeholder={t("kundli.name_ph")}
+          maxLength={80}
+          className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground/60"
+        />
+      </Field>
+
+      <Field icon={<Calendar className="size-4" />} label={t("kundli.dob")}>
+        <input
+          type="date"
+          value={value.date}
+          onChange={(e) => set("date", e.target.value)}
+          className="w-full bg-transparent text-base outline-none [color-scheme:dark]"
+        />
+      </Field>
+
+      <Field icon={<Clock className="size-4" />} label={t("kundli.tob")}>
+        <div className="flex items-center gap-2">
+          <input
+            type="number" inputMode="numeric" min={1} max={12}
+            value={value.hour}
+            onChange={(e) => set("hour", e.target.value.replace(/\D/g, "").slice(0, 2))}
+            placeholder="HH"
+            className="w-14 bg-transparent text-base text-center outline-none placeholder:text-muted-foreground/40"
+          />
+          <span className="text-muted-foreground/60">:</span>
+          <input
+            type="number" inputMode="numeric" min={0} max={59}
+            value={value.minute}
+            onChange={(e) => set("minute", e.target.value.replace(/\D/g, "").slice(0, 2))}
+            placeholder="MM"
+            className="w-14 bg-transparent text-base text-center outline-none placeholder:text-muted-foreground/40"
+          />
+          <div className="flex gap-1 ml-auto">
+            {(["AM", "PM"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => set("ampm", m)}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors ${
+                  value.ampm === m
+                    ? "bg-[color:var(--gold)] text-black"
+                    : "bg-black/40 text-muted-foreground border border-white/10"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+      </Field>
+
+      <Field icon={<MapPin className="size-4" />} label={t("kundli.pob")}>
+        <input
+          type="text"
+          value={value.place}
+          onChange={(e) => set("place", e.target.value)}
+          placeholder={t("kundli.pob_ph")}
+          maxLength={120}
+          className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground/60"
+        />
+      </Field>
+    </div>
+  );
+}
+
+function CompatRing({ percent }: { percent: number }) {
+  const r = 70;
+  const c = 2 * Math.PI * r;
+  const offset = c - (percent / 100) * c;
+  return (
+    <svg width="180" height="180" viewBox="0 0 180 180" className="drop-shadow-[0_0_18px_rgba(212,175,55,0.35)]">
+      <defs>
+        <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="oklch(0.88 0.16 90)" />
+          <stop offset="100%" stopColor="oklch(0.72 0.13 80)" />
+        </linearGradient>
+      </defs>
+      <circle cx="90" cy="90" r={r} fill="none" stroke="oklch(1 0 0 / 0.1)" strokeWidth="10" />
+      <circle
+        cx="90" cy="90" r={r}
+        fill="none" stroke="url(#ringGold)" strokeWidth="10"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={offset}
+        transform="rotate(-90 90 90)"
+        style={{ transition: "stroke-dashoffset 60ms linear" }}
+      />
+    </svg>
+  );
+}
+
+function LockedCard({ label, body }: { label: string; body: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="relative glass rounded-2xl p-5 overflow-hidden">
+      <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
+        <Lock className="size-4" />
+        <span className="text-[10px] uppercase tracking-[0.25em]">{label}</span>
+      </div>
+      <p className="text-[14px] leading-relaxed text-foreground/90 font-light blur-sm select-none break-words">
+        {body}
+      </p>
+      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex items-end justify-center p-5">
+        <button
+          type="button"
+          onClick={() => toastUpgrade()}
+          className="btn-gold rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] flex items-center gap-2"
+        >
+          <Lock className="size-3" /> {t("match.unlock_pro")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function toastUpgrade() {
+  import("sonner").then(({ toast }) => {
+    toast("Lumina Pro · Coming soon", {
+      description: "Unlock all premium readings for ₹99 / month.",
+    });
+  });
 }
