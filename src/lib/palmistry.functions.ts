@@ -25,7 +25,10 @@ export const createReading = createServerFn({ method: "POST" })
     return { id: row.id };
   });
 
-const AnalyzeInput = z.object({ readingId: z.string().uuid() });
+const AnalyzeInput = z.object({
+  readingId: z.string().uuid(),
+  language: z.string().min(2).max(40).default("English"),
+});
 
 const PalmSchema = z.object({
   heart_line: z.string(),
@@ -61,12 +64,17 @@ export const analyzePalm = createServerFn({ method: "POST" })
         model: gateway("google/gemini-3-flash-preview"),
         experimental_output: Output.object({ schema: PalmSchema }),
         system:
-          'You are a master palmist and intuitive counselor. Analyze the provided hand image. Break your response into a structured JSON payload with keys for "heart_line", "head_line", and "life_line". Keep the tone modern, encouraging, and deeply insightful.',
+          `You are a master palmist and intuitive counselor. Analyze the provided hand image. ` +
+          `Break your response into a structured JSON payload with keys for "heart_line", "head_line", and "life_line". ` +
+          `Keep the tone modern, encouraging, and deeply insightful. ` +
+          `IMPORTANT: Write the values for "heart_line", "head_line", and "life_line" entirely in ${data.language}. ` +
+          `Use natural, fluent ${data.language} — never English unless the target language is English. ` +
+          `The JSON keys themselves stay in English.`,
         messages: [
           {
             role: "user",
             content: [
-              { type: "text", text: "Please read this palm. Return 3-4 sentences for each line." },
+              { type: "text", text: `Please read this palm. Return 3-4 sentences for each line, written in ${data.language}.` },
               { type: "image", image: new URL(signed.signedUrl) },
             ],
           },
