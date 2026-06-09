@@ -21,6 +21,8 @@ const resources = {
   en: { translation: {
     nav: { horoscope: "Horoscope", scanner: "Palm Scanner", kundli: "Kundli", history: "History", profile: "Profile" },
     kundli: {
+      tab_chart: "Chart",
+      tab_matching: "Matching",
       eyebrow: "Vedic Birth Chart",
       title: "Your Kundli",
       subtitle: "Precise birth details unlock your Janma Kundli — the cosmic map of your soul.",
