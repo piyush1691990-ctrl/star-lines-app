@@ -6,6 +6,7 @@ import { createLovableAiGatewayProvider } from "./ai-gateway.server";
 
 const CreateInput = z.object({
   storage_path: z.string().min(1).max(500),
+  hand: z.enum(["left", "right"]),
 });
 
 export const createReading = createServerFn({ method: "POST" })

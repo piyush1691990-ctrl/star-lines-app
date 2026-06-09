@@ -1,0 +1,1 @@
+ALTER TABLE public.readings ADD COLUMN IF NOT EXISTS hand TEXT CHECK (hand IN ('left', 'right')); COMMENT ON COLUMN public.readings.hand IS 'Which hand was scanned: left (hidden potential) or right (active destiny).';
