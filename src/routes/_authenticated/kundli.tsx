@@ -351,13 +351,16 @@ function Field({
 }
 
 function ReadingCard({
-  icon, label, body,
-}: { icon: React.ReactNode; label: string; body: string }) {
+  icon, label, body, audioText,
+}: { icon: React.ReactNode; label: string; body: string; audioText?: string }) {
   return (
     <section className="glass rounded-2xl p-5">
-      <div className="flex items-center gap-2 text-[color:var(--gold)] mb-2">
-        {icon}
-        <span className="text-[10px] uppercase tracking-[0.25em] break-words">{label}</span>
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 text-[color:var(--gold)]">
+          {icon}
+          <span className="text-[10px] uppercase tracking-[0.25em] break-words">{label}</span>
+        </div>
+        {audioText && <AudioButton text={audioText} />}
       </div>
       <p className="text-[14px] leading-relaxed text-foreground/90 font-light break-words">
         {body}
