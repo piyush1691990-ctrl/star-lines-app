@@ -325,6 +325,7 @@ function KundliPage() {
           </span>
         </button>
       </form>
+      )}
     </Shell>
   );
 }
