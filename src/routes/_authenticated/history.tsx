@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { listReadings } from "@/lib/palmistry.functions";
 import { Shell } from "@/components/Shell";
+import { formatDate } from "@/lib/utils";
 import { ScanLine } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/history")({
@@ -35,7 +36,7 @@ function HistoryPage() {
       ) : (
         <ul className="space-y-3">
           {q.data.map((r) => {
-            const date = new Date(r.scanned_at).toLocaleDateString(i18n.language, {
+            const date = formatDate(r.scanned_at, i18n.language, {
               month: "short", day: "numeric", year: "numeric",
             });
             return (
