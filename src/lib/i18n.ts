@@ -19,7 +19,26 @@ export function languageName(code: string): string {
 
 const resources = {
   en: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", history: "History" },
+    nav: { horoscope: "Horoscope", scanner: "Palm Scanner", kundli: "Kundli", history: "History" },
+    kundli: {
+      eyebrow: "Vedic Birth Chart",
+      title: "Your Kundli",
+      subtitle: "Precise birth details unlock your Janma Kundli — the cosmic map of your soul.",
+      name: "Full Name",
+      name_ph: "Your full name",
+      dob: "Date of Birth",
+      tob: "Exact Time of Birth",
+      pob: "Place of Birth",
+      pob_ph: "City, Country",
+      generate: "Generate My Kundli",
+      generating: "Charting the heavens…",
+      error: "The cosmos is veiled. Please try again.",
+      results_eyebrow: "Your Janma Kundli",
+      back: "New chart",
+      card_lagna: "Lagna & Life Path",
+      card_moon: "Moon Sign & Mind",
+      card_karma: "Karmic Influences",
+    },
     brand: "Lumina",
     common: {
       try_again: "Try again", or: "OR", begin: "Begin", scan_now: "Scan now",
@@ -77,7 +96,7 @@ const resources = {
     language: { label: "Language" },
   }},
   hi: { translation: {
-    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", history: "इतिहास" },
+    nav: { horoscope: "राशिफल", scanner: "हस्तरेखा स्कैनर", kundli: "कुंडली", history: "इतिहास" },
     brand: "लुमिना",
     common: { try_again: "पुनः प्रयास करें", or: "या", begin: "शुरू करें", scan_now: "अभी स्कैन करें",
       back_home: "मुखपृष्ठ पर लौटें", error_title: "एक ब्रह्मांडीय व्यवधान",
@@ -125,7 +144,7 @@ const resources = {
     language: { label: "भाषा" },
   }},
   bn: { translation: {
-    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", history: "ইতিহাস" },
+    nav: { horoscope: "রাশিফল", scanner: "হস্তরেখা স্ক্যানার", kundli: "কুণ্ডলী", history: "ইতিহাস" },
     brand: "লুমিনা",
     common: { try_again: "আবার চেষ্টা করুন", or: "অথবা", begin: "শুরু করুন", scan_now: "এখনই স্ক্যান করুন",
       back_home: "মূল পাতায়", error_title: "একটি মহাজাগতিক ব্যাঘাত",
@@ -173,7 +192,7 @@ const resources = {
     language: { label: "ভাষা" },
   }},
   es: { translation: {
-    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", history: "Historial" },
+    nav: { horoscope: "Horóscopo", scanner: "Escáner de palma", kundli: "Kundli", history: "Historial" },
     brand: "Lumina",
     common: { try_again: "Intentar de nuevo", or: "O", begin: "Comenzar", scan_now: "Escanear ahora",
       back_home: "Volver al inicio", error_title: "Una perturbación cósmica",
@@ -221,7 +240,7 @@ const resources = {
     language: { label: "Idioma" },
   }},
   fr: { translation: {
-    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", history: "Historique" },
+    nav: { horoscope: "Horoscope", scanner: "Scanner de paume", kundli: "Kundli", history: "Historique" },
     brand: "Lumina",
     common: { try_again: "Réessayer", or: "OU", begin: "Commencer", scan_now: "Scanner maintenant",
       back_home: "Retour à l'accueil", error_title: "Une perturbation cosmique",
@@ -269,7 +288,7 @@ const resources = {
     language: { label: "Langue" },
   }},
   de: { translation: {
-    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", history: "Verlauf" },
+    nav: { horoscope: "Horoskop", scanner: "Handflächen-Scanner", kundli: "Kundli", history: "Verlauf" },
     brand: "Lumina",
     common: { try_again: "Erneut versuchen", or: "ODER", begin: "Beginnen", scan_now: "Jetzt scannen",
       back_home: "Zur Startseite", error_title: "Eine kosmische Störung",
