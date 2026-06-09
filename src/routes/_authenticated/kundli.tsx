@@ -582,7 +582,6 @@ function DashaTimeline({ seed }: { seed: string }) {
         {periods.map((p, i) => {
           const tone = toneClasses[p.tone];
           const isCurrent = nowYear >= p.start && nowYear < p.end;
-          const locked = i > 0;
           return (
             <li key={i} className="relative pb-5 last:pb-0">
               <span
@@ -590,7 +589,7 @@ function DashaTimeline({ seed }: { seed: string }) {
                   isCurrent ? "ring-2 ring-offset-2 ring-offset-background ring-[color:var(--gold)]/70" : ""
                 }`}
               />
-              <div className={`relative glass rounded-2xl border ${tone.ring} p-4 overflow-hidden`}>
+              <div className={`glass rounded-2xl border ${tone.ring} p-4`}>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                     {fmtYear(p.start)} – {fmtYear(p.end)}
@@ -608,16 +607,15 @@ function DashaTimeline({ seed }: { seed: string }) {
                     Mahadasha
                   </span>
                 </div>
-                <p className={`mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words ${locked ? "blur-[6px] select-none" : ""}`}>
+                <p className="mt-2 text-[13px] leading-relaxed text-foreground/85 font-light break-words">
                   {t(`dasha.readings.${p.planet}`)}
                 </p>
-                <p className={`mt-2 text-[11px] text-muted-foreground break-words ${locked ? "blur-[6px] select-none" : ""}`}>
+                <p className="mt-2 text-[11px] text-muted-foreground break-words">
                   <span className="text-[color:var(--gold)] uppercase tracking-[0.2em] mr-1.5">
                     {t("dasha.action")}:
                   </span>
                   {t(`dasha.actions.${p.planet}`)}
                 </p>
-                {locked && <DashaLockOverlay />}
               </div>
             </li>
           );
