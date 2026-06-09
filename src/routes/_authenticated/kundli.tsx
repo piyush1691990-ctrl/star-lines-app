@@ -77,6 +77,7 @@ const PLANET_CODE: Record<string, string> = {
 
 function KundliPage() {
   const { t } = useTranslation();
+  const [tab, setTab] = useState<"chart" | "matching">("chart");
 
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
