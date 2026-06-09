@@ -71,20 +71,8 @@ function ResultsPage() {
       )}
 
       <div className="mt-6 space-y-4">
-        {CARDS.map(({ key, title, subtitle, icon: Icon }, idx) => {
+        {CARDS.map(({ key, title, subtitle, icon: Icon }) => {
           const text = (q.data as any)?.[key] as string | null | undefined;
-          // First card (Heart Line) is free. Subsequent cards are Pro-locked once loaded.
-          if (idx > 0 && text) {
-            return (
-              <LockedReadingCard
-                key={key}
-                icon={<Icon className="size-4" />}
-                label={`${title} · ${subtitle}`}
-                body={text}
-                audioText={text}
-              />
-            );
-          }
           return (
             <article key={key} className="glass rounded-2xl p-5">
               <div className="flex items-center justify-between gap-3 mb-2">
@@ -112,7 +100,7 @@ function ResultsPage() {
           );
         })}
 
-        <LockedPalmCard />
+        <FateLineCard />
       </div>
     </Shell>
   );
