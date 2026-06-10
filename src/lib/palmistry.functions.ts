@@ -23,13 +23,16 @@ export const createReading = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("createReading failed:", error);
+      throw new Error("Could not start your reading. Please try again.");
+    }
     return { id: row.id };
   });
 
 const AnalyzeInput = z.object({
   readingId: z.string().uuid(),
-  language: z.string().min(2).max(40).default("English"),
+  language: z.enum(["English", "Hindi", "Bengali", "Spanish", "French", "German"]).default("English"),
 });
 
 const PalmSchema = z.object({
