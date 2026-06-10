@@ -24,12 +24,14 @@ export type Placement = {
   degree: number; // 0-30
 };
 
+import { safeName, safePlace, languageSchema } from "./validation";
+
 const Input = z.object({
-  name: z.string().trim().min(1).max(80),
+  name: safeName,
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   time: z.string().regex(/^\d{2}:\d{2}$/),
-  place: z.string().trim().min(1).max(120),
-  language: z.string().min(2).max(40).default("English"),
+  place: safePlace,
+  language: languageSchema,
 });
 
 const Reading = z.object({

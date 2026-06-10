@@ -23,13 +23,16 @@ export const createReading = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("createReading failed:", error);
+      throw new Error("Could not start your reading. Please try again.");
+    }
     return { id: row.id };
   });
 
 const AnalyzeInput = z.object({
   readingId: z.string().uuid(),
-  language: z.string().min(2).max(40).default("English"),
+  language: z.enum(["English", "Hindi", "Bengali", "Spanish", "French", "German"]).default("English"),
 });
 
 const PalmSchema = z.object({
@@ -100,7 +103,10 @@ export const analyzePalm = createServerFn({ method: "POST" })
           status: "complete",
         })
         .eq("id", reading.id);
-      if (uErr) throw new Error(uErr.message);
+      if (uErr) {
+        console.error("analyzePalm update failed:", uErr);
+        throw new Error("Could not save your reading. Please try again.");
+      }
 
       return experimental_output;
     } catch (e: any) {
@@ -138,7 +144,10 @@ export const listReadings = createServerFn({ method: "GET" })
       .select("id, status, scanned_at, heart_line_text, image_url, hand")
       .order("scanned_at", { ascending: false })
       .limit(50);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("listReadings failed:", error);
+      throw new Error("Could not load your readings. Please try again.");
+    }
 
     const items = await Promise.all((data ?? []).map(async (r) => {
       const { data: signed } = await context.supabase.storage
