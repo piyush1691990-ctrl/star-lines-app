@@ -3,11 +3,12 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { zodiacSchema, languageSchema } from "./validation";
 
 const Input = z.object({
-  zodiac: z.string().min(2).max(20),
+  zodiac: zodiacSchema,
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  language: z.string().min(2).max(40).default("English"),
+  language: languageSchema,
 });
 
 const Schema = z.object({
