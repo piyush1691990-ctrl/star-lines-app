@@ -40,16 +40,68 @@ jobs:
           distribution: 'zulu'
           java-version: '21'
 
-      # Produces an *unsigned* release AAB. Google Play upload requires you to
-      # sign it (App Signing by Google Play + your own upload key). See README.
-      - name: Build Release AAB
+      # Decode the base64-encoded upload keystore from secrets into android/app/.
+      - name: Decode Release Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is missing" && exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/lumina-upload.keystore
+          ls -la android/app/lumina-upload.keystore
+
+      # Wire the signingConfig into the release build type so bundleRelease
+      # produces a signed AAB instead of an unsigned one.
+      - name: Configure Gradle Signing
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cat > android/app/signing.gradle <<'EOF'
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("lumina-upload.keystore")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
+          # Apply our signing config from the app build.gradle.
+          if ! grep -q "apply from: 'signing.gradle'" android/app/build.gradle; then
+            echo "" >> android/app/build.gradle
+            echo "apply from: 'signing.gradle'" >> android/app/build.gradle
+          fi
+          cat android/app/build.gradle
+
+      - name: Build Signed Release AAB
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease
 
-      - name: Upload AAB Artifact
+      - name: Verify AAB is Signed
+        run: |
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -n1)
+          echo "Built: $AAB"
+          unzip -l "$AAB" | grep -E "META-INF/.*\.(RSA|DSA|EC)" \
+            || (echo "AAB is not signed!" && exit 1)
+
+      - name: Upload Signed AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lumina-app-bundle
+          name: lumina-app-bundle-signed
           path: android/app/build/outputs/bundle/release/*.aab
