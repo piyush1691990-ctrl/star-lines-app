@@ -4,7 +4,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // The web app itself stays on TanStack Start / Lovable Cloud; this native
 // shell just embeds it so it can be distributed via Google Play.
 const config: CapacitorConfig = {
-  appId: 'com.pixeladdastudio.lumina',
+  appId: 'app.lovable.starlinesapp.app213482',
   appName: 'Lumina',
   // `webDir` must exist for `cap sync`, but its contents are unused at runtime
   // because `server.url` takes over and loads the live site instead.
