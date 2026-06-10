@@ -144,7 +144,10 @@ export const listReadings = createServerFn({ method: "GET" })
       .select("id, status, scanned_at, heart_line_text, image_url, hand")
       .order("scanned_at", { ascending: false })
       .limit(50);
-    if (error) throw new Error(error.message);
+    if (error) {
+      console.error("listReadings failed:", error);
+      throw new Error("Could not load your readings. Please try again.");
+    }
 
     const items = await Promise.all((data ?? []).map(async (r) => {
       const { data: signed } = await context.supabase.storage
