@@ -103,7 +103,10 @@ export const analyzePalm = createServerFn({ method: "POST" })
           status: "complete",
         })
         .eq("id", reading.id);
-      if (uErr) throw new Error(uErr.message);
+      if (uErr) {
+        console.error("analyzePalm update failed:", uErr);
+        throw new Error("Could not save your reading. Please try again.");
+      }
 
       return experimental_output;
     } catch (e: any) {
