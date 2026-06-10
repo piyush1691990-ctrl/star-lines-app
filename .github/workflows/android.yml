@@ -1,5 +1,8 @@
 name: Build Android App
-on: [push, workflow_dispatch]
+
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,61 +17,39 @@ jobs:
           node-version: 20
 
       - name: Install Project Dependencies
-        run: |
-          npm install --legacy-peer-deps || npm install
+        run: npm install --legacy-peer-deps
 
-      - name: Compile Production Build
-        run: npm run build
-
-      - name: Auto-Detect Web Directory & Copy Assets
+      # WebView-shell mode: the published web app at https://star-lines-app.lovable.app
+      # is what the user sees. `capacitor-webdir/` is just a tiny placeholder
+      # that Capacitor requires; `server.url` in capacitor.config.ts takes over.
+      - name: Verify Capacitor web directory exists
         run: |
-          if [ -d "dist" ] && [ -f "dist/index.html" ]; then
-            echo "Found assets in dist folder."
-          elif [ -d ".vite" ] && [ -f ".vite/index.html" ]; then
-            echo "Found assets in .vite folder. Copying to dist..."
-            mkdir -p dist && cp -r .vite/* dist/
-          elif [ -d "build" ] && [ -f "build/index.html" ]; then
-            echo "Found assets in build folder. Copying to dist..."
-            mkdir -p dist && cp -r build/* dist/
-          else
-            echo "Scanning directories for index.html..."
-            TARGET_DIR=$(find . -name "index.html" -not -path "/node_modules/" -not -path "./public/*" | head -n 1 | xargs dirname)
-            if [ ! -z "$TARGET_DIR" ]; then
-              echo "Found index.html in $TARGET_DIR. Copying to dist..."
-              mkdir -p dist && cp -r $TARGET_DIR/* dist/
-            else
-              echo "Error: Could not automatically locate production web assets!" && exit 1
-            fi
+          if [ ! -f "capacitor-webdir/index.html" ]; then
+            echo "capacitor-webdir/index.html is missing" && exit 1
           fi
 
-      - name: Add Capacitor Core Framework
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
-
-      - name: Initialize App Framework Configuration
-        run: npx cap init Lumina com.pixeladdastudio.lumina --web-dir=dist
-
-      - name: Construct Native Android Layer
+      - name: Add Android Platform
         run: npx cap add android
 
-      - name: Sync Frontend Code Assets
-        run: npx cap sync
+      - name: Sync Capacitor
+        run: npx cap sync android
 
-      - name: Setup Java Environment (JDK 21)
+      - name: Setup Java (JDK 21)
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '21'
 
-      - name: Compile Google Play App Bundle (AAB)
+      # Produces an *unsigned* release AAB. Google Play upload requires you to
+      # sign it (App Signing by Google Play + your own upload key). See README.
+      - name: Build Release AAB
         run: |
           cd android
           chmod +x gradlew
-          export JAVA_HOME=$JAVA_HOME_21_X64
-          export PATH=$JAVA_HOME/bin:$PATH
           ./gradlew bundleRelease
 
-      - name: Save and Export Production AAB File
+      - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: lumina-app-bundle
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          path: android/app/build/outputs/bundle/release/*.aab
