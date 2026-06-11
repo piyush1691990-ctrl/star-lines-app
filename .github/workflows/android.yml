@@ -88,21 +88,23 @@ jobs:
 
           # 5) Add lumina:// deep-link intent-filter to MainActivity (idempotent).
           if ! grep -q 'android:scheme="lumina"' "$MANIFEST"; then
-            python3 - <<'PY'
+            cat > /tmp/patch_manifest.py <<'PY'
           import re, pathlib
           p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
-          deep_link = '''
-                  <intent-filter android:autoVerify="false">
-                      <action android:name="android.intent.action.VIEW" />
-                      <category android:name="android.intent.category.DEFAULT" />
-                      <category android:name="android.intent.category.BROWSABLE" />
-                      <data android:scheme="lumina" android:host="auth" />
-                  </intent-filter>
-          '''
+          deep_link = (
+              '\n                <intent-filter android:autoVerify="false">'
+              '\n                    <action android:name="android.intent.action.VIEW" />'
+              '\n                    <category android:name="android.intent.category.DEFAULT" />'
+              '\n                    <category android:name="android.intent.category.BROWSABLE" />'
+              '\n                    <data android:scheme="lumina" android:host="auth" />'
+              '\n                </intent-filter>\n'
+          )
           s = re.sub(r'(</intent-filter>)(\s*</activity>)', r'\1' + deep_link + r'\2', s, count=1)
           p.write_text(s)
           PY
+            sed -i -E 's/^          //' /tmp/patch_manifest.py
+            python3 /tmp/patch_manifest.py
           fi
 
           echo "--- build.gradle versioning ---"
