@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lumina — Offline</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; min-height: 100%; background: #1A0B2E; color: #F5E6C8;
+        font-family: -apple-system, system-ui, sans-serif; }
+      .wrap { min-height: 100vh; display:flex; flex-direction:column; align-items:center;
+        justify-content:center; padding: 24px; text-align:center; }
+      .moon { font-size: 56px; line-height: 1; margin-bottom: 16px; }
+      h1 { font-family: 'Cinzel', serif; color:#E5C76B; font-weight:600; margin: 0 0 8px; }
+      p  { color:#C8B6E2; max-width: 320px; margin: 0 0 24px; font-size: 14px; line-height:1.5; }
+      button { background: linear-gradient(135deg,#E5C76B,#B8862F); color:#1A0B2E;
+        border:0; padding: 12px 28px; border-radius: 999px; font-weight:600;
+        font-size: 14px; cursor:pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="moon">🌙</div>
+      <h1>The stars are quiet</h1>
+      <p>Lumina needs an internet connection to read the cosmos. Reconnect and try again.</p>
+      <button onclick="location.reload()">Reconnect</button>
+    </div>
+  </body>
+</html>
