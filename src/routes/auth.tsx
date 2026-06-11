@@ -7,6 +7,7 @@ import { Shell } from "@/components/Shell";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
+import { isNativeApp } from "@/lib/native";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
