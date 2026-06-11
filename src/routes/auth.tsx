@@ -7,6 +7,7 @@ import { Shell } from "@/components/Shell";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
+import { isNativeApp } from "@/lib/native";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -86,14 +87,20 @@ function AuthPage() {
             </button>
           </form>
 
-          <div className="flex items-center my-5 gap-3 text-xs text-muted-foreground">
-            <div className="flex-1 h-px bg-white/10" /> {t("common.or")} <div className="flex-1 h-px bg-white/10" />
-          </div>
+          {/* Google sign-in opens the OAuth broker in a browser tab — hide it
+              inside the native Android app so v1.1 stays 100% in-app. */}
+          {!isNativeApp() && (
+            <>
+              <div className="flex items-center my-5 gap-3 text-xs text-muted-foreground">
+                <div className="flex-1 h-px bg-white/10" /> {t("common.or")} <div className="flex-1 h-px bg-white/10" />
+              </div>
 
-          <button onClick={google}
-            className="w-full rounded-xl border border-white/15 bg-white/5 py-3 text-sm hover:bg-white/10 transition break-words">
-            {t("auth.continue_google")}
-          </button>
+              <button onClick={google}
+                className="w-full rounded-xl border border-white/15 bg-white/5 py-3 text-sm hover:bg-white/10 transition break-words">
+                {t("auth.continue_google")}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </Shell>
